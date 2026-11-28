@@ -1,0 +1,16 @@
+{
+  "scenarioId": "L030-HARD-CONFIRMED",
+  "title": "Resolve L030 as Hard and Confirmed",
+  "description": "Hypothetical single-edge promotion selected from the actual CH009 uncertainty frontier, used to compare with COMPOUND-001.",
+  "operations": [
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L030",
+      "assumptionReason": "Hypothetically resolve this dependency as Hard and Confirmed",
+      "overrides": {
+        "strength": "Hard",
+        "evidence": "Confirmed"
+      }
+    }
+  ]
+}

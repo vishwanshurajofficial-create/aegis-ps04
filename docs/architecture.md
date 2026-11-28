@@ -26,6 +26,20 @@ Isolated uncertainty path (the official engine remains the oracle):
   -> createCounterfactualEngine(dataset).evaluate(changeId, scenario)
      -> validate scenario -> clone overlay -> official analyzeChange -> diff
      -> HYPOTHETICAL result, never a dataset mutation
+
+Evidence proof path (official results remain the oracle):
+  -> createChangeProof(dataset, changeId, { scenario? })
+     -> optional validateScenario + one compound counterfactual
+     -> uncertainty frontier + telemetry reconciliation + original dependency records
+     -> deterministic recommendations, limitations, disclaimers
+     -> canonical SHA-256 dataset/rules/scenario/analysis fingerprints
+  -> renderChangeProofMarkdown(proof)
+
+Synthetic stress path (no official report overwrite):
+  -> generateSyntheticGraph({ id, components, dependencies, seed })
+     -> seeded fan-out, chain, tree, random, cycle, self-loop, disconnected region
+     -> validateDataset at the normal boundary
+  -> benchmark: official baseline, compound counterfactual, delta, all changes
 ```
 
 The public surface is deliberately small:
@@ -48,6 +62,12 @@ applyScenarioOverlay(dataset: Dataset, scenario: CounterfactualScenario): Datase
 compareImpactResults(baseline, scenario): ImpactDelta
 renderUncertaintyFrontierMarkdown(result): string
 renderCounterfactualMarkdown(result): string
+createChangeProof(dataset, changeId, options?): ChangeProof
+renderChangeProofMarkdown(proof): string
+fingerprintDataset(dataset): string
+fingerprintRules(dataset): string
+fingerprintScenario(scenario): string
+generateSyntheticGraph(profile): SyntheticGraph
 ```
 
 `createImpactEngine` fails fast on an unknown change and defends against a
@@ -90,6 +110,11 @@ forged dataset whose change references a missing component.
 | `src/intelligence/uncertainty/frontier.ts` | `createUncertaintyFrontier` factory |
 | `src/intelligence/uncertainty/sensitivity-analysis.ts` | public frontier analysis entry point |
 | `src/intelligence/uncertainty/report-builder.ts` | deterministic frontier and counterfactual Markdown |
+| `src/intelligence/proof/types.ts` | proof evidence, recommendation, provenance, and disclaimer vocabulary |
+| `src/intelligence/proof/fingerprint.ts` | canonical JSON and SHA-256 dataset/rules/scenario/analysis fingerprints |
+| `src/intelligence/proof/change-proof.ts` | official baseline/counterfactual plus evidence, recommendations, limitations, disclaimers |
+| `src/intelligence/proof/report-builder.ts` | deterministic 12-section proof Markdown |
+| `src/intelligence/stress/generator.ts` | seeded synthetic graph profiles, shape metrics, allocation safeguards |
 
 ## Validation boundary
 
@@ -190,6 +215,38 @@ Every counterfactual result carries `classification: "HYPOTHETICAL"` and
 false disclaimers for facts, telemetry-established dependency, and outage
 prediction. Official benchmark reports are never overwritten.
 
+## Change Proof boundary
+
+A proof is read-only over the same validated `Dataset`. It does not parse or
+repair records. The baseline comes from the official engine (or the 0.3B
+frontier, which itself calls the official engine). A hypothetical proof calls
+`createCounterfactualEngine` once, then reuses that result rather than replaying
+the scenario. The uncertainty frontier is computed once for evidence, and
+telemetry reconciliation once for coverage context.
+
+Evidence is deliberately redundant. Every affected path stores the original
+`Dependency` records, not scenario values, so a promoted edge still shows its
+source strength/evidence. Telemetry observations are attached to the exact
+directed `(consumer, provider)` pair; an observed-only pair is reported as a
+candidate and never becomes a path. Recommendations are pure functions of the
+analyzed result, frontier, telemetry gaps, and assumptions, with semantic IDs
+sorted alphabetically.
+
+Fingerprints are canonical JSON hashes, not database IDs. Dataset arrays are
+sorted by stable IDs, scenario operations by edge ID/type, and object keys
+recursively. The analysis fingerprint includes the dataset/rules/scenario
+fingerprints, change, baseline, counterfactual, delta, and assumptions. Report
+Markdown contains no clock or random value.
+
+## Stress boundary
+
+The stress generator emits records in the same shape as workbook ingestion and
+runs `validateDataset` before analysis. It does not bypass R1-R6 or inject
+precomputed answers. Seeded random edges create cycles and self-loops, so the
+same state-expanded traversal and cycle guards are exercised. The benchmark is
+the only place that measures local runtime and heap/RSS; those numbers are not
+part of deterministic proof artifacts.
+
 ## Complexity
 
 Let `V` be components and `E` dependencies.
@@ -213,6 +270,18 @@ relevant, the frontier runs `U` isolated analyses; total time is
 is deliberately simple and bounded by the participant dataset; batching all
 promotions would break isolation and make the result harder to audit.
 
+A Change Proof costs one official baseline, optionally one compound
+counterfactual, one frontier, and one reconciliation. The frontier itself may
+run `U` isolated analyses for relevant uncertain edges, so the dominant term is
+`O((U + 1) * (V + E))`; evidence copying and fingerprint serialization are
+`O(V + E)` plus output size. The proof does not cache across calls, matching the
+stateless engine model.
+
+The stress generator allocates `O(V + E)` records and `O(V + E)` union-find,
+adjacency, and shape counters. The benchmark runs the official engine and one
+compound scenario, so its analysis cost is the normal `O(V + E)` traversal plus
+`O(E log E)` adjacency sorting and clone allocation.
+
 The risk scale is fixed at three levels. A generic widest-path priority queue
 would add code and tie-break complexity for no asymptotic gain here; the
 three-pass BFS is smaller and makes the R5 ordering auditable.
@@ -233,6 +302,9 @@ state. Deterministic inputs come from:
 - scenario operations applied in `edge_id` order;
 - frontier entries ranked by outcome, difference count, then `edge_id`;
 - delta sections sorted by component ID;
+- proof dataset/rules/change/telemetry arrays sorted by stable ID for fingerprints;
+- proof recommendations sorted by semantic ID;
+- synthetic graphs seeded with an explicit integer, never `Math.random()`;
 - report JSON/Markdown contains no timestamp or random identifier.
 
 The test suite analyzes permuted component/dependency/change/rule arrays and
@@ -257,3 +329,9 @@ asserts byte-identical JSON.
   traversal, because the uncertain edge is already traversable in the baseline.
   `CHANGES_AFFECTED_SET` remains a supported delta outcome for explicit
   contract scenarios, not a fabricated frontier claim.
+- A proof recomputes the frontier on every call instead of caching it. At
+  participant scale this is small and keeps the proof self-contained; upgrade if
+  proofs are generated for very large datasets in batches.
+- Stress memory is reported as process heap/RSS snapshots. V8 can collect during
+  the run, so a negative heap delta is possible; RSS is the coarser but more
+  stable footprint signal.

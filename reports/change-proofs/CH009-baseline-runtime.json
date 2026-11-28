@@ -1,0 +1,13 @@
+{
+  "node": "v24.21.0",
+  "workbook": "PS04_Before_It_Breaks.xlsx",
+  "changeId": "CH009",
+  "proofType": "BASELINE",
+  "scenarioId": null,
+  "loadMs": 40.715,
+  "proofMs": 9.26,
+  "totalMs": 50.019,
+  "heapUsedBeforeBytes": 14536632,
+  "heapUsedAfterBytes": 18608272,
+  "rssAfterBytes": 94011392
+}

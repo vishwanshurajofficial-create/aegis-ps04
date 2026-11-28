@@ -1,0 +1,15 @@
+{
+  "scenarioId": "L101-CONTRACT-REMOVED",
+  "title": "Remove the L101 contract classification",
+  "description": "Hypothetical downstream contract removal. Under R3, a downstream contract is not rechecked; the result is expected to remain unchanged.",
+  "operations": [
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L101",
+      "assumptionReason": "Hypothetically remove the L101 contract classification",
+      "overrides": {
+        "contractType": null
+      }
+    }
+  ]
+}

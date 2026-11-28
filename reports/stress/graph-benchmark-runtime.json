@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0",
+  "benchmark": "deterministic-synthetic-graph",
+  "node": "v24.21.0",
+  "platform": "darwin arm64",
+  "profiles": [
+    {
+      "profile": "participant",
+      "input": {
+        "components": 60,
+        "dependencies": 107,
+        "changes": 2,
+        "seed": 600107
+      },
+      "shape": {
+        "weakComponentCount": 9,
+        "selfLoopCount": 0,
+        "cycleEdgeCount": 2,
+        "fanOutEdgeCount": 7,
+        "chainEdgeCount": 16,
+        "disconnectedEdgeCount": 5,
+        "maxOutDegree": 11,
+        "maxInDegree": 5
+      },
+      "correctness": {
+        "deterministic": true,
+        "scenarioDeltaMatches": true,
+        "cycleTerminated": true,
+        "multiChangeCount": 2
+      },
+      "baseline": {
+        "affectedComponents": 47,
+        "high": 21,
+        "degraded": 20,
+        "uncertain": 6,
+        "maxHopCount": 6
+      },
+      "timingsMs": {
+        "generate": 0.753,
+        "validate": 3.911,
+        "engineBuild": 0.141,
+        "baselineFirst": 0.643,
+        "baselineSecond": 0.206,
+        "overlayBuild": 1.408,
+        "counterfactual": 0.948,
+        "diff": 0.076,
+        "allChanges": 0.286
+      },
+      "memory": {
+        "heapUsedBeforeBytes": 16161104,
+        "heapUsedAfterBytes": 18037896,
+        "heapDeltaBytes": 1876792,
+        "rssAfterBytes": 82313216
+      }
+    },
+    {
+      "profile": "small",
+      "input": {
+        "components": 1000,
+        "dependencies": 4000,
+        "changes": 2,
+        "seed": 10004000
+      },
+      "shape": {
+        "weakComponentCount": 8,
+        "selfLoopCount": 26,
+        "cycleEdgeCount": 195,
+        "fanOutEdgeCount": 31,
+        "chainEdgeCount": 600,
+        "disconnectedEdgeCount": 336,
+        "maxOutDegree": 36,
+        "maxInDegree": 12
+      },
+      "correctness": {
+        "deterministic": true,
+        "scenarioDeltaMatches": true,
+        "cycleTerminated": true,
+        "multiChangeCount": 2
+      },
+      "baseline": {
+        "affectedComponents": 799,
+        "high": 729,
+        "degraded": 52,
+        "uncertain": 18,
+        "maxHopCount": 9
+      },
+      "timingsMs": {
+        "generate": 4.844,
+        "validate": 8.168,
+        "engineBuild": 3.796,
+        "baselineFirst": 3.164,
+        "baselineSecond": 3.096,
+        "overlayBuild": 0.752,
+        "counterfactual": 9.835,
+        "diff": 0.535,
+        "allChanges": 5.475
+      },
+      "memory": {
+        "heapUsedBeforeBytes": 25046672,
+        "heapUsedAfterBytes": 29774768,
+        "heapDeltaBytes": 4728096,
+        "rssAfterBytes": 116047872
+      }
+    },
+    {
+      "profile": "medium",
+      "input": {
+        "components": 5000,
+        "dependencies": 20000,
+        "changes": 2,
+        "seed": 500020000
+      },
+      "shape": {
+        "weakComponentCount": 37,
+        "selfLoopCount": 131,
+        "cycleEdgeCount": 984,
+        "fanOutEdgeCount": 70,
+        "chainEdgeCount": 3000,
+        "disconnectedEdgeCount": 1688,
+        "maxOutDegree": 76,
+        "maxInDegree": 13
+      },
+      "correctness": {
+        "deterministic": true,
+        "scenarioDeltaMatches": true,
+        "cycleTerminated": true,
+        "multiChangeCount": 2
+      },
+      "baseline": {
+        "affectedComponents": 3999,
+        "high": 3582,
+        "degraded": 338,
+        "uncertain": 79,
+        "maxHopCount": 13
+      },
+      "timingsMs": {
+        "generate": 18.223,
+        "validate": 19.695,
+        "engineBuild": 2.868,
+        "baselineFirst": 19.366,
+        "baselineSecond": 19.327,
+        "overlayBuild": 3.197,
+        "counterfactual": 51.527,
+        "diff": 2.299,
+        "allChanges": 16.666
+      },
+      "memory": {
+        "heapUsedBeforeBytes": 32542808,
+        "heapUsedAfterBytes": 61740968,
+        "heapDeltaBytes": 29198160,
+        "rssAfterBytes": 179699712
+      }
+    },
+    {
+      "profile": "large",
+      "input": {
+        "components": 10000,
+        "dependencies": 40000,
+        "changes": 2,
+        "seed": 1000040000
+      },
+      "shape": {
+        "weakComponentCount": 54,
+        "selfLoopCount": 264,
+        "cycleEdgeCount": 1972,
+        "fanOutEdgeCount": 100,
+        "chainEdgeCount": 6000,
+        "disconnectedEdgeCount": 3381,
+        "maxOutDegree": 107,
+        "maxInDegree": 14
+      },
+      "correctness": {
+        "deterministic": true,
+        "scenarioDeltaMatches": true,
+        "cycleTerminated": true,
+        "multiChangeCount": 2
+      },
+      "baseline": {
+        "affectedComponents": 7999,
+        "high": 7114,
+        "degraded": 712,
+        "uncertain": 173,
+        "maxHopCount": 15
+      },
+      "timingsMs": {
+        "generate": 26.519,
+        "validate": 37.163,
+        "engineBuild": 9.778,
+        "baselineFirst": 43.558,
+        "baselineSecond": 44.529,
+        "overlayBuild": 6.455,
+        "counterfactual": 107.873,
+        "diff": 5.574,
+        "allChanges": 98.558
+      },
+      "memory": {
+        "heapUsedBeforeBytes": 111478008,
+        "heapUsedAfterBytes": 85433840,
+        "heapDeltaBytes": -26044168,
+        "rssAfterBytes": 322977792
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic shapes are not the PS-04 workbook and do not reproduce its topology, records, or answers.",
+    "Timings depend on the host, Node version, and JIT warm-up; compare profiles within one run, not across machines.",
+    "Memory numbers are process snapshots and include fixture generation and validation."
+  ]
+}

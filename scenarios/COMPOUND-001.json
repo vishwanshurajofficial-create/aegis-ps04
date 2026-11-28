@@ -1,0 +1,33 @@
+{
+  "scenarioId": "COMPOUND-001",
+  "title": "Compound contract and strength assumptions",
+  "description": "Hypothetical compound scenario over the actual CH009 uncertainty frontier: resolve L030 and L097, and remove the L101 contract classification.",
+  "operations": [
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L030",
+      "assumptionReason": "Hypothetically resolve L030 as Hard and Confirmed",
+      "overrides": {
+        "strength": "Hard",
+        "evidence": "Confirmed"
+      }
+    },
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L097",
+      "assumptionReason": "Hypothetically resolve L097 as Hard and Confirmed",
+      "overrides": {
+        "strength": "Hard",
+        "evidence": "Confirmed"
+      }
+    },
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L101",
+      "assumptionReason": "Hypothetically remove the L101 contract classification",
+      "overrides": {
+        "contractType": null
+      }
+    }
+  ]
+}

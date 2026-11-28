@@ -10,6 +10,7 @@ export const AEGIS_ERROR_CODES = [
   "DUPLICATE_RULE",
   "INVALID_ENUM",
   "INVALID_RECORD",
+  "PROOF_EVIDENCE_MISSING",
 ] as const;
 export type AegisErrorCode = (typeof AEGIS_ERROR_CODES)[number];
 

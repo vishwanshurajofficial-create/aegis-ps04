@@ -2,8 +2,9 @@
 
 All data below was produced locally in this repository. Unit and differential
 tests use synthetic fixtures. The participant workbook was read only by the
-practice, telemetry-reconciliation, uncertainty-frontier, and counterfactual
-commands described below; `JURY_ONLY_Validation.xlsx` was not read or used.
+practice, telemetry-reconciliation, uncertainty-frontier, counterfactual, and
+change-proof commands described below; `JURY_ONLY_Validation.xlsx` was not read
+or used. The stress benchmark is synthetic and does not read the workbook.
 
 ## Environment
 
@@ -24,23 +25,29 @@ commands described below; `JURY_ONLY_Validation.xlsx` was not read or used.
 | --- | --- |
 | `npm run typecheck` | exit 0, no diagnostics |
 | `npm run build` | exit 0, `dist/` produced |
-| `npm test` | exit 0, 16 files, 160 tests passed |
-| `npm run test:coverage` | exit 0, 160 passed |
+| `npm test` | exit 0, 19 files, 179 tests passed |
+| `npm run test:coverage` | exit 0, 179 passed |
 | `npm run reconcile:telemetry -- <workbook>` | exit 0, 600 observations accounted for |
 | `npm run uncertainty:frontier -- <workbook> --change CH009` | exit 0, 33 uncertain, 6 relevant, 4 outcome-changing |
 | `npm run counterfactual -- <workbook> --change CH009 --scenario scenarios/L097-hard-confirmed.json` | exit 0, 3 risk changes, 0 set changes |
+| `npm run change-proof -- --change CH009` | exit 0, 20 baseline affected, deterministic JSON/Markdown |
+| `npm run change-proof -- --change CH009 --scenario scenarios/COMPOUND-001.json` | exit 0, 4 risk changes, 0 set changes |
+| `npm run benchmark:graph` | exit 0, all four profiles deterministic, delta equality true |
+| `npm audit --audit-level=high` | exit 0, 0 vulnerabilities |
 
 Coverage from V8:
 
 | Scope | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- |
-| All files | 95.71% | 82.60% | 97.42% | 97.87% |
+| All files | 96.85% | 85.15% | 98.97% | 98.34% |
 | src/domain | 100% | 100% | 100% | 100% |
 | src/engine | 97.05% | 91.66% | 100% | 96.55% |
 | src/graph | 95.45% | 85% | 100% | 100% |
+| src/intelligence/proof | 98.50% | 90.90% | 98.82% | 99.15% |
+| src/intelligence/stress | 99.13% | 92.20% | 100% | 100% |
 | src/practice | 95.34% | 80.43% | 95.83% | 100% |
-| src/intelligence/telemetry | 93.24% | 77.57% | 100% | 93.43% |
-| src/intelligence/uncertainty | 97.56% | 91.60% | 93.54% | 100% |
+| src/intelligence/telemetry | 93.24% | 78.50% | 100% | 93.43% |
+| src/intelligence/uncertainty | 98.78% | 91.60% | 98.38% | 100% |
 | src/validation | 97.84% | 84.21% | 100% | 100% |
 | src/workbook | 93.2% | 73.77% | 100% | 98.73% |
 
@@ -67,6 +74,9 @@ executable statements. That is a measurement artifact, not dead code.
 | `practice-report.test.ts` | 4 | totals, cycles, leaves, empty report, determinism |
 | `telemetry-reconciliation.test.ts` | 16 | direction, parallel edges, aggregation, percentiles, evidence, determinism, isolation, Markdown, report invariants |
 | `uncertainty-counterfactual.test.ts` | 28 | R4 reasons, R2/R3 relevance, isolated promotions, outcomes, scenario schema/overrides/exclusions, immutable overlay, delta, telemetry isolation, deterministic reports |
+| `compound-scenarios.test.ts` | 5 | canonical operation order, atomic rejection, contract-null vs exclusion, additive and synergistic assumptions, alternative comparison |
+| `change-proof.test.ts` | 9 | baseline/hypothetical proofs, original-record evidence, recommendations, disclaimers, added/removed/risk/path rendering, fingerprint permutation stability |
+| `stress.test.ts` | 5 | seed determinism, shape coverage, cycle termination, compound overlay equality, allocation safeguards |
 
 ## Adversarial checks
 
@@ -117,6 +127,66 @@ executable statements. That is a measurement artifact, not dead code.
   4 outcome-changing, and 2 no-change. Promoting `L097` leaves 20 affected but
   changes `S052`, `S058`, and `S059` from `Uncertain` to `Degraded`. Promoting
   `L017` is a zero-difference scenario. These are simulated results.
+- Compound operations are applied in forward and reversed input order and must
+  produce deep-equal counterfactual results; the source dataset is byte-equal
+  after validation, overlay, and analysis.
+- A first-hop `contractType: null` removes the R2 match and collapses the affected
+  set, while the same null on a downstream edge changes nothing under R3. An
+  `EXCLUDE_DEPENDENCY` on that downstream edge removes four consumers. These are
+  three deliberately different outcomes, not aliases.
+- A two-edge series where both edges are `Unknown`/`Inferred` is `Uncertain` at
+  both consumers; promoting either edge alone leaves the downstream consumer
+  `Uncertain`, and promoting both makes it `High`. This is the synthetic compound
+  synergy check.
+- Proof evidence keeps original dependency records when an assumption promotes an
+  edge; scenario values appear only in assumptions. Telemetry gaps and
+  observed-only pairs remain evidence, never edges.
+- Proof recommendations are asserted by semantic ID, priority, and supporting
+  evidence, including contract reclassification and dependency exclusion.
+- Dataset, rule, telemetry, and operation array permutations produce identical
+  dataset and analysis fingerprints. Baseline and hypothetical proof reports are
+  checked for all 12 sections and the absence of generated timestamps.
+- Synthetic profiles are checked for exact component/dependency counts, seed
+  determinism, fan-out, chain, cycles, self-loops, and a disconnected region.
+  Cyclic graphs terminate and repeated official analyses are deep-equal.
+- The benchmark fails non-zero if repeated analysis is not equal or if the
+  reported delta differs from `compareImpactResults`.
+
+## Change Proof results
+
+The actual `CH009` baseline has 20 affected consumers (0 High, 15 Degraded, 5
+Uncertain), maximum 5 hops, and 6 relevant uncertain edges. The baseline
+fingerprints are:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Dataset | `6198a3c994dc96bb8f35d007567230a1724fd6bf51c178b9dfe68f18192a5040` |
+| Rules | `46325a788aa5db886b61d1d121d6f2332580be846320e51cae33c7042522f8ed` |
+| Analysis | `b6122e5030808c0ab2f33c65380784adf532596afd6a55f1cafae73a9e2792c5` |
+
+Scenario proofs (all start from that baseline):
+
+| Scenario | Affected | Delta | Analysis fingerprint |
+| --- | ---: | --- | --- |
+| `L030-HARD-CONFIRMED` | 20 | S018 Uncertain -> Degraded | `59c884da4478183cc87b8f3911b861210c7abc0c3523bc4970224f4569a83198` |
+| `L097-HARD-CONFIRMED` | 20 | S052, S058, S059 Uncertain -> Degraded | `d8bd335b1a2d3aae9680ab09bee3c9bf7d2e16d5e092a55797e3d909a9625c33` |
+| `COMPOUND-001` | 20 | 4 risk changes, 0 set changes | `718baa6a88bec3587096fc93e47105f7ff7b43389266faaa6faa76e0c665cf8f` |
+| `COMPOUND-002` | 20 | 4 risk changes, 0 set changes | `905e936c486302c4e4d349229aa14c978e61e7c6dd57d6e8f9e6d3e47b9633b2` |
+| `L101-CONTRACT-REMOVED` | 20 | none | `3a17c2ae387ca326241c78a6977b2c2e35867a61d0963dbd13d5a1d7fac2cea3` |
+| `L008-CONTRACT-REMOVED` | 0 | 20 removed | `543178e92da847fc60d96c8aa1cee8459e3fe3d75aa1143e5ff65f1aa8c21341` |
+| `L097-EXCLUDED` | 16 | 4 removed | `5ec278e7455bff4f332c287f6bf224d07810c324c72e895e28cb39ee9c44918a` |
+| `L017-HARD-CONFIRMED-NO-CHANGE` | 20 | none | `4a4372c33aa0cdabfe62eb7a9a1a00b84d6cc94e37429d4a4f25897c469678bd` |
+
+COMPOUND-001 assumes L030 Hard/Confirmed, L097 Hard/Confirmed, and L101
+contract null. The first two are independently material (1 and 3 risk changes);
+together they change 4. L101 contract null changes nothing because it is
+downstream and its strength/evidence remain unresolved. L097 exclusion removes
+S052, S057, S058, and S059; L008 first-hop contract removal removes all 20.
+
+Reproducibility was checked by copying every deterministic proof JSON/Markdown,
+rerunning the baseline and COMPOUND-001 commands, and comparing bytes: all were
+identical. `-runtime.json` files were excluded because they are measurements.
+These are simulated results.
 
 ## Differential check
 
@@ -162,6 +232,13 @@ production BFS. The test also asserts that the sample is non-vacuous (more than
   statements.
 - `uncertainty/report-builder.ts` branch gaps are empty/optional Markdown
   sections and fallback values, not untested delta logic.
+- `proof/change-proof.ts` lines 50 and 87 are the empty-telemetry fallback and a
+  defensive missing-edge guard; public proof inputs cannot reach the guard
+  because the official engine only returns validated edges.
+- `proof/report-builder.ts` gaps are optional empty sections and the internal
+  missing-telemetry cell fallback, not the main 12-section path.
+- `stress/generator.ts` gaps are array-index fallbacks, a forced Event contract
+  branch, and the disconnected-range guard for tiny profiles.
 
 These are implementation guards and error paths, not untested business rules.
 
@@ -172,22 +249,31 @@ These are implementation guards and error paths, not untested business rules.
   validation data.
 - The cycle fixtures reuse the mandated IDs but their attributes are synthetic;
   they prove termination, not workbook content.
-- Runtime is a few local observations (about 42-49 ms load, 1.7-2.1 ms
-  reconciliation, and 18.6-18.8 MB heap after reconciliation). It is not a load
-  or stress benchmark.
+- Runtime in the proof artifacts is deterministic work only; the separate
+  `-runtime.json` is a local observation and is not reproducible. The stress
+  benchmark measured 0.64 ms baseline at 60/107 up to 43.56 ms at 10k/40k, with
+  308 MiB RSS after the large run. It is a single-process local observation, not
+  a load test or latency guarantee.
 - Telemetry reconciliation is sample-bounded: absence from the supplied
   telemetry does not prove that a declared dependency is unused or dead, and an
   observed-only pair is not a confirmed dependency.
 - Frontier and counterfactual results are hypothetical simulations over synthetic
   records. They do not prove that resolving an uncertain dependency is possible,
   safe, or sufficient to prevent an outage.
-- The frontier promotes only one edge at a time. It does not model correlated
-  assumptions, timing, traffic volume, or simultaneous changes.
+- The frontier promotes only one edge at a time. Compound scenarios can apply
+  several assumptions atomically, but neither layer models correlated
+  assumptions, timing, traffic volume, or simultaneous real changes.
 - The actual workbook contains 105 observed pairs but no observed-only pairs;
   the observed-only branch is covered by synthetic tests, not the participant
   dataset.
 - The adapter pins the published sheet names, headers, and row counts; a
   different participant pack requires a deliberate adapter change.
+- Change Proof fingerprints prove reproducibility of the supplied inputs and
+  analysis; they are not an external cryptographic attestation and do not prove
+  the inputs are complete or correct.
+- The stress generator covers one deterministic family of graph shapes. The
+  20,000-component/100,000-dependency safeguard was not measured; only 10k/40k
+  was benchmarked.
 - Timestamps accept exactly `YYYY-MM-DD HH:mm:ss` in IST with a real calendar
   day; timezone offsets and other formats are rejected.
 - Numeric ID formats are not constrained beyond non-empty strings; ordering

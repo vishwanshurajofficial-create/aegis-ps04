@@ -1,0 +1,12 @@
+{
+  "scenarioId": "L097-EXCLUDED",
+  "title": "Exclude the L097 dependency",
+  "description": "Hypothetical whole-dependency exclusion selected from the actual CH009 uncertainty frontier.",
+  "operations": [
+    {
+      "type": "EXCLUDE_DEPENDENCY",
+      "edgeId": "L097",
+      "assumptionReason": "Hypothetically assume L097 is absent"
+    }
+  ]
+}

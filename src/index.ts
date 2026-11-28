@@ -17,3 +17,5 @@ export * from "./workbook/read-workbook.js";
 export * from "./practice/practice-report.js";
 export * from "./intelligence/telemetry/index.js";
 export * from "./intelligence/uncertainty/index.js";
+export * from "./intelligence/proof/index.js";
+export * from "./intelligence/stress/index.js";

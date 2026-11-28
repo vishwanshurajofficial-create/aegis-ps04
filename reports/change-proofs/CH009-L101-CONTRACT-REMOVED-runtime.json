@@ -1,0 +1,13 @@
+{
+  "node": "v24.21.0",
+  "workbook": "PS04_Before_It_Breaks.xlsx",
+  "changeId": "CH009",
+  "proofType": "HYPOTHETICAL",
+  "scenarioId": "L101-CONTRACT-REMOVED",
+  "loadMs": 40.963,
+  "proofMs": 9.86,
+  "totalMs": 53.217,
+  "heapUsedBeforeBytes": 14444960,
+  "heapUsedAfterBytes": 19044216,
+  "rssAfterBytes": 93929472
+}

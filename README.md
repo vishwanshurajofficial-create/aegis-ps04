@@ -1,12 +1,12 @@
-# AEGIS INTELLIGENCE 0.3B
+# AEGIS INTELLIGENCE 0.3C
 
 Deterministic, cycle-safe change-impact engine for the PS-04 rules R1-R6, with
 strict participant-workbook ingestion, evidence-based telemetry reconciliation,
-and isolated counterfactual analysis. Given a validated dependency dataset and a
-change ID, it reports which consumers are affected, at what official risk, and
-through which dependency path. It can also rank uncertain dependencies and test
-what would change if one dependency were resolved, without mutating the official
-dataset.
+isolated compound counterfactuals, reproducible Change Proof artifacts, and
+deterministic synthetic graph stress tests. Given a validated dependency dataset
+and a change ID, it reports which consumers are affected, at what official risk,
+and through which dependency path. Every scenario is evaluated by the official
+engine over a cloned overlay; the source dataset is never mutated.
 
 Local-first. No network calls, no dashboard, no LLM, no probability model.
 
@@ -27,6 +27,9 @@ npm run build && npm run practice -- /path/to/PS04_Before_It_Breaks.xlsx
 npm run build && npm run reconcile:telemetry -- /path/to/PS04_Before_It_Breaks.xlsx
 npm run uncertainty:frontier -- /path/to/PS04_Before_It_Breaks.xlsx --change CH009
 npm run counterfactual -- /path/to/PS04_Before_It_Breaks.xlsx --change CH009 --scenario scenarios/L097-hard-confirmed.json
+npm run build && npm run change-proof -- --change CH009
+npm run build && npm run change-proof -- --change CH009 --scenario scenarios/COMPOUND-001.json
+npm run build && npm run benchmark:graph
 ```
 
 ## Usage
@@ -174,6 +177,45 @@ Run `npm run counterfactual -- <workbook> --change CH009 --scenario ./scenario.j
 to write `reports/counterfactual/<scenarioId>.json` and `.md`. See
 [docs/counterfactual-analysis.md](docs/counterfactual-analysis.md).
 
+### Compound scenarios
+
+A compound scenario applies all operations atomically to one cloned overlay
+before a single official analysis. Operations are canonicalized by edge ID,
+input order is immaterial, and validation rejects unknown, duplicate, or
+contradictory operations before any overlay is built. `contractType: null`
+keeps the dependency record but makes the contract unknown; `EXCLUDE_DEPENDENCY`
+removes the edge entirely. These are different tests with different results.
+See [docs/compound-scenarios.md](docs/compound-scenarios.md).
+
+## Change Proof
+
+```ts
+import { createChangeProof, renderChangeProofMarkdown } from "aegis-ps04";
+
+const proof = createChangeProof(dataset, "CH009", { scenario });
+const markdown = renderChangeProofMarkdown(proof);
+```
+
+A proof contains the official baseline, optional counterfactual delta, every
+assumption, original dependency evidence with telemetry context, uncertainty
+evidence and gaps, deterministic recommendations, limitations, disclaimers, and
+SHA-256 fingerprints. The CLI writes JSON and Markdown under
+`reports/change-proofs/`; deterministic artifacts contain no timestamps. See
+[docs/change-proof.md](docs/change-proof.md).
+
+## Stress testing
+
+```bash
+npm run benchmark:graph -- --profile participant,small
+```
+
+The seeded generator builds 60/107, 1k/4k, 5k/20k, and 10k/40k datasets with
+fan-out, chains, cycles, self-loops, null contracts, and a disconnected region.
+The benchmark validates each dataset, checks repeated-analysis determinism and
+delta equality, and records local timing and memory in
+`reports/stress/graph-benchmark-runtime.json`. Synthetic results are not claims
+about the participant workbook. See [docs/stress-testing.md](docs/stress-testing.md).
+
 ## Result shape
 
 ```ts
@@ -228,6 +270,14 @@ no `OBSERVED_NOT_DECLARED` pairs. The deterministic report is
 `reports/telemetry-reconciliation.json`; the human-readable report is
 `reports/telemetry-reconciliation.md`.
 
+`CH009` Change Proof baseline is 20 affected: 0 High, 15 Degraded, 5 Uncertain,
+maximum 5 hops. `COMPOUND-001` changes four of those to Degraded; the two
+single-edge assumptions account for one and three of those changes respectively.
+Removing the downstream `L101` contract changes nothing, removing the first-hop
+`L008` contract removes all 20, and excluding `L097` removes four. Proofs and
+fingerprints are in `reports/change-proofs/`; stress results are in
+`reports/stress/`. These are simulated results, not outage predictions.
+
 ## Rules implemented
 
 | Rule | Behavior |
@@ -248,6 +298,9 @@ Workbook contract and report definitions: [docs/workbook.md](docs/workbook.md).
 Telemetry reconciliation: [docs/telemetry-reconciliation.md](docs/telemetry-reconciliation.md).
 Uncertainty frontier: [docs/uncertainty-frontier.md](docs/uncertainty-frontier.md).
 Counterfactual analysis: [docs/counterfactual-analysis.md](docs/counterfactual-analysis.md).
+Compound scenarios: [docs/compound-scenarios.md](docs/compound-scenarios.md).
+Change Proof: [docs/change-proof.md](docs/change-proof.md).
+Stress testing: [docs/stress-testing.md](docs/stress-testing.md).
 Architecture and trade-offs: [docs/architecture.md](docs/architecture.md).
 Verification evidence: [docs/verification.md](docs/verification.md).
 
@@ -262,11 +315,13 @@ src/workbook/    strict XLSX -> Dataset adapter, participant count check
 src/practice/    deterministic practice totals, cycles, report shape
 src/intelligence/telemetry/  pair reconciliation, aggregates, explorer, reports
 src/intelligence/uncertainty/  frontier, scenarios, overlay, diff, counterfactual reports
-scripts/         practice, reconciliation, frontier, and scenario runners
-reports/         practice, reconciliation, uncertainty, counterfactual, runtime
-scenarios/       reproducible counterfactual scenario inputs
-tests/           unit, integration, adversarial, differential tests
-docs/            rules, workbook, telemetry, uncertainty, counterfactuals, architecture, verification
+src/intelligence/proof/         Change Proof evidence, recommendations, fingerprints, reports
+src/intelligence/stress/        seeded synthetic graph generator and shapes
+scripts/         practice, reconciliation, frontier, scenario, proof, and benchmark runners
+reports/         practice, reconciliation, uncertainty, counterfactual, change proofs, stress, runtime
+scenarios/       reproducible single-edge and compound scenario inputs
+tests/           unit, integration, adversarial, differential, compound, proof, and stress tests
+docs/            rules, workbook, telemetry, uncertainty, counterfactuals, compound, proof, stress, architecture, verification
 ```
 
 ## Scope and limitations
@@ -283,17 +338,23 @@ docs/            rules, workbook, telemetry, uncertainty, counterfactuals, archi
 - Telemetry reconciliation is evidence-based reconciliation of the supplied
   synthetic dependency and telemetry records, not real-world architecture
   discovery. `OBSERVED_NOT_DECLARED` pairs are candidates only.
-- Frontier promotions and counterfactual results are hypothetical. They do not
-  change R4 facts, establish that an assumption is true, or authorize a
-  production change.
+- Frontier promotions, compound scenarios, and Change Proof counterfactuals are
+  hypothetical. They do not change R4 facts, establish that an assumption is
+  true, or authorize a production change.
+- Proof fingerprints support artifact integrity and reproducibility. They are
+  not an external cryptographic attestation and do not prove the inputs are
+  correct.
+- Stress graphs are synthetic. They are not a replica of the workbook, a
+  production load test, or a latency guarantee. Runtime measurements are
+  single-process local observations.
 - Output is deterministic for the same validated dataset: impacts are sorted,
-  edge lists are sorted, path tie-breaks are explicit, and reports contain no
-  timestamps or random IDs.
+  edge lists are sorted, path tie-breaks are explicit, scenario operations are
+  canonicalized, and deterministic reports contain no timestamps or random IDs.
 
 ## Test status
 
-160 tests across 16 files pass. Coverage: 95.71% statements, 82.60% branches,
-97.42% functions, 97.87% lines. The remaining uncovered lines are mostly
+179 tests across 19 files pass. Coverage: 96.85% statements, 85.15% branches,
+98.97% functions, 98.34% lines. The remaining uncovered lines are mostly
 defensive internal guards; see docs/verification.md.
 
 ## License

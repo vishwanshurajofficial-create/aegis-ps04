@@ -1,0 +1,25 @@
+{
+  "scenarioId": "COMPOUND-002",
+  "title": "Compound strength assumptions without contract removal",
+  "description": "Hypothetical compound scenario resolving L030 and L097 together, used to compare against each single-edge alternative.",
+  "operations": [
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L030",
+      "assumptionReason": "Hypothetically resolve L030 as Hard and Confirmed",
+      "overrides": {
+        "strength": "Hard",
+        "evidence": "Confirmed"
+      }
+    },
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L097",
+      "assumptionReason": "Hypothetically resolve L097 as Hard and Confirmed",
+      "overrides": {
+        "strength": "Hard",
+        "evidence": "Confirmed"
+      }
+    }
+  ]
+}

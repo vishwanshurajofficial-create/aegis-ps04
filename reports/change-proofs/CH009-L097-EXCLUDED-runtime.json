@@ -1,0 +1,13 @@
+{
+  "node": "v24.21.0",
+  "workbook": "PS04_Before_It_Breaks.xlsx",
+  "changeId": "CH009",
+  "proofType": "HYPOTHETICAL",
+  "scenarioId": "L097-EXCLUDED",
+  "loadMs": 41.279,
+  "proofMs": 10.092,
+  "totalMs": 54.602,
+  "heapUsedBeforeBytes": 14542792,
+  "heapUsedAfterBytes": 19261720,
+  "rssAfterBytes": 94027776
+}
