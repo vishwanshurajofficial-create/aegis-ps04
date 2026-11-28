@@ -363,10 +363,28 @@ docs/            rules, workbook, telemetry, uncertainty, counterfactuals, compo
 
 ## Test status
 
-179 tests across 19 files pass. Coverage: 96.85% statements, 85.15% branches,
-98.97% functions, 98.34% lines. The remaining uncovered lines are mostly
-defensive internal guards; see docs/verification.md.
+The AEGIS 1.0 delivery verification reported 210 tests across 22 files
+passing. Reported coverage: 94.58% statements, 82.59% branches,
+98.01% functions, and 95.62% lines. These figures describe the reported
+delivery run and can be independently checked by running `npm test` and
+`npm run test:coverage`.
+
+## Development, AI-use, and reuse disclosure
+
+- **Project development:** AEGIS was developed for the INNOVEDAM 2026
+  PS-04 challenge. See Git history for the implementation commits.
+- **AI-assisted development:** DeepAI Code with MiMo 2.6 Pro was used
+  for coding assistance. ChatGPT was used for architecture guidance,
+  technical assistance, testing walkthroughs, and demo preparation.
+- **Design reference:** Anthropic's public Frontend Design skill was
+  used as design guidance. Its files and Apache-2.0 license are included
+  in `.agents/skills/frontend-design/`.
+- **Reused project components:** Existing AEGIS CORE 0.1, DATA 0.2,
+  and Intelligence 0.3A–0.3C modules were preserved and integrated.
+- **Dataset:** The demonstration uses the simulated enterprise dataset
+  supplied in the INNOVEDAM 2026 PS-04 participant pack. The confidential
+  jury-only validation workbook was not used.
 
 ## License
 
-UNLICENSED, private repository.
+No project-wide open-source license is provided. Third-party materials retain their respective licenses.
