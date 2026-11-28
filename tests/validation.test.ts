@@ -90,6 +90,17 @@ describe("dataset validation and integrity", () => {
     expect(expectAegisError(() => validateDataset(input), "DUPLICATE_CHANGE_ID").recordId).toBe("CH001");
   });
 
+  it("rejects duplicate telemetry observation IDs", () => {
+    const input = base();
+    (input as { telemetry: unknown[] }).telemetry = [
+      observation("OBS001", "S002", "S001"),
+      observation("OBS001", "S001", "S002"),
+    ];
+    const error = expectAegisError(() => validateDataset(input), "DUPLICATE_OBSERVATION_ID");
+    expect(error.entity).toBe("Telemetry");
+    expect(error.recordId).toBe("OBS001");
+  });
+
   it("rejects an unknown dependency provider endpoint", () => {
     const input = base();
     (input as { dependencies: unknown[] }).dependencies = [rawDependency("L001", "S002", "S999")];

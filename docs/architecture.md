@@ -3,20 +3,25 @@
 ## Pipeline
 
 ```text
-unknown input
+XLSX file
+  -> readWorkbook / readParticipantWorkbook (sheet, header, type, blank checks)
   -> validateDataset (Zod + integrity)
   -> buildGraph (provider-keyed adjacency, edge-ID sort)
   -> normalizeChange (change type -> first-hop contract)
   -> analyzeNormalized (3 descending risk passes)
   -> classify + reconstruct path + build result
+  -> buildPracticeReport (deterministic totals, cycles, report JSON)
 ```
 
 The public surface is deliberately small:
 
 ```ts
 validateDataset(input: unknown): Dataset
+readWorkbook(path: string): { dataset: Dataset; rowCounts: Record<DataSheet, number> }
+readParticipantWorkbook(path: string): Dataset
 createImpactEngine(dataset: Dataset): ImpactEngine
 engine.analyzeChange(changeId: string): ChangeImpactResult
+buildPracticeReport(dataset: Dataset, results: ChangeImpactResult[]): PracticeReport
 ```
 
 `createImpactEngine` fails fast on an unknown change and defends against a
@@ -41,6 +46,8 @@ forged dataset whose change references a missing component.
 | `src/engine/path-selection.ts` | parent-chain reconstruction, cycle guard |
 | `src/engine/result-builder.ts` | impact ordering, summary, semantics |
 | `src/engine/analyze-change.ts` | orchestration and public engine factory |
+| `src/workbook/read-workbook.ts` | strict XLSX -> `Dataset` adapter and participant row-count check |
+| `src/practice/practice-report.ts` | deterministic practice totals, unreachable changes, cycles, leaves |
 
 ## Validation boundary
 
@@ -50,7 +57,7 @@ Every external record passes through Zod. The schemas:
   `INVALID_ENUM`;
 - normalize blank optional strings to `null` rather than guessing;
 - require a real calendar day for IST timestamps, not just a regex match;
-- reject duplicate component, dependency, change, and rule IDs;
+- reject duplicate component, dependency, change, rule, and telemetry observation IDs;
 - resolve every dependency, telemetry, and change endpoint to a real component;
 - require each of R1-R6 exactly once;
 - never drop, repair, or silently default a missing required record.
@@ -138,8 +145,9 @@ asserts byte-identical JSON.
   scale this is cheaper than adding a cache and its invalidation surface.
 - The graph is rebuilt per engine instance, not cached across datasets. That
   keeps dataset identity and validation guarantees simple.
-- No workbook adapter is included. Guessing sheet/column names would convert a
-  clean boundary into an untested assumption.
+- The workbook adapter pins the published five data-sheet headers and the
+  60/107/600/36/6 participant row counts. Relax the count check when a second
+  participant pack or updated workbook is supported.
 - Unknown extra fields on records are ignored by Zod rather than rejected.
   Upgrade to `.strict()` when a second producer is added and field drift
   becomes a real risk.

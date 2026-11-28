@@ -1,8 +1,9 @@
-# AEGIS CORE 0.1
+# AEGIS CORE 0.2
 
-Deterministic, cycle-safe change-impact engine for the PS-04 rules R1-R6.
-Given a validated dependency dataset and a change ID, it reports which consumers
-are affected, at what official risk, and through which dependency path.
+Deterministic, cycle-safe change-impact engine for the PS-04 rules R1-R6, with
+strict participant-workbook ingestion. Given a validated dependency dataset and
+a change ID, it reports which consumers are affected, at what official risk, and
+through which dependency path.
 
 Local-first. No network calls, no dashboard, no LLM, no probability model.
 
@@ -19,13 +20,15 @@ npm run typecheck     # strict TypeScript, no emit
 npm run build         # dist/ with declarations
 npm test              # full Vitest suite
 npm run test:coverage # suite + V8 coverage report
+npm run build && npm run practice -- /path/to/PS04_Before_It_Breaks.xlsx
 ```
 
 ## Usage
 
-`validateDataset` is the only supported entry point for untrusted records. It
-checks structure, enum values, duplicate IDs, rule completeness, and endpoint
-referential integrity before anything is analyzed.
+`validateDataset` is the validation boundary for untrusted records. It checks
+structure, enum values, duplicate IDs, rule completeness, and endpoint
+referential integrity before anything is analyzed. The workbook adapter below
+maps workbook rows into this same boundary.
 
 ```ts
 import { createImpactEngine, validateDataset } from "aegis-ps04";
@@ -75,8 +78,8 @@ const dataset = validateDataset({
     { rule: "R2", description: "First hop" },
     { rule: "R3", description: "Propagation" },
     { rule: "R4", description: "Edge risk" },
-    { rule: "R5", description: "Path risk" },
-    { rule: "R6", description: "Root" },
+    { rule: "R5", description: "Path risk is weakest link; strongest path wins; root High. Cycles must terminate." },
+    { rule: "R6", description: "Outputs are simulated risk exposure, not real outage predictions." },
   ],
 });
 
@@ -85,6 +88,25 @@ const result = createImpactEngine(dataset).analyzeChange("CH001");
 
 `telemetry` is optional and defaults to `[]`. It is validated for integrity but
 never influences risk or creates dependencies.
+
+## Workbook ingestion
+
+`readParticipantWorkbook(path)` reads the five data sheets, validates their
+exact headers and cell types, normalizes optional blanks to `null`, preserves
+IST timestamp strings, and checks the published 60/107/600/36/6 row counts
+before returning a `Dataset` through the same `validateDataset` boundary.
+Merged cells, formulas, extra columns, missing sheets, and unknown endpoints
+fail loudly with sheet/field context.
+
+```ts
+import { createImpactEngine, readParticipantWorkbook } from "aegis-ps04";
+
+const dataset = readParticipantWorkbook("PS04_Before_It_Breaks.xlsx");
+const result = createImpactEngine(dataset).analyzeChange("CH001");
+```
+
+See [docs/workbook.md](docs/workbook.md) for the sheet/column contract and
+report definitions.
 
 ## Result shape
 
@@ -119,6 +141,19 @@ Each `ImpactEntry` carries `componentId`, `risk`, `hopCount`,
 `componentIds`, `edgeIds`, and the original `pathDependencies`.
 The root is reported separately and is never counted in `impacts`.
 
+## Practice run
+
+The participant workbook produced 79 affected consumer entries across 36
+changes: 12 High, 38 Degraded, and 29 Uncertain. Maximum propagation depth was
+5. 22 changes had zero affected consumers, 25 components had no exposed
+consumers, and the dependency graph contained two cycles (S032/S037 and
+S042/S047). These are simulated R1-R6 results, not outage predictions.
+
+The deterministic full result set is written to
+`reports/practice-results.json`; observed timing and memory are in
+`reports/practice-runtime.json`. The latter is a measurement, not reproducible
+content.
+
 ## Rules implemented
 
 | Rule | Behavior |
@@ -127,10 +162,11 @@ The root is reported separately and is never counted in `impacts`.
 | R2 | First hop must match the change contract. |
 | R3 | After hop one, all contract types (including blank) propagate. |
 | R4 | Edge risk from strength/evidence with the documented precedence. |
-| R5 | Path risk is the weakest edge; the strongest path wins. |
-| R6 | Root is always High and is reported outside impacts. |
+| R5 | Path risk is the weakest edge; the strongest path wins; the root is always High and is reported outside impacts. |
+| R6 | Outputs are simulated risk exposure, not real outage predictions. |
 
 Full details: [docs/rules.md](docs/rules.md).
+Workbook contract and report definitions: [docs/workbook.md](docs/workbook.md).
 Architecture and trade-offs: [docs/architecture.md](docs/architecture.md).
 Verification evidence: [docs/verification.md](docs/verification.md).
 
@@ -141,15 +177,19 @@ src/domain/      types, risk vocabulary, change mapping, typed errors
 src/validation/  Zod schemas, rule-set checks, dataset integrity
 src/graph/       adjacency, graph build, state-expanded BFS
 src/engine/      edge risk, change normalization, path selection, analysis
+src/workbook/    strict XLSX -> Dataset adapter, participant count check
+src/practice/    deterministic practice totals, cycles, report shape
+scripts/         practice runner
+reports/         practice results and observed runtime
 tests/           unit, integration, adversarial, differential tests
-docs/            rules, architecture, verification
+docs/            rules, workbook, architecture, verification
 ```
 
 ## Scope and limitations
 
-- The repository ships no workbook reader. A future adapter must map workbook
-  rows to the documented record shapes; this version deliberately does not
-  guess sheet names or column layouts.
+- The workbook adapter pins the published sheet names, headers, and
+  60/107/600/36/6 row counts. A different participant pack or updated workbook
+  needs a deliberate adapter change, not silent coercion.
 - No fixture record is a claim about the real workbook. Cycle fixtures use the
   mandated IDs S032/S037/S042/S047 and edges L056/L062/L076/L082 only to prove
   termination; their attributes are synthetic.
@@ -161,9 +201,9 @@ docs/            rules, architecture, verification
 
 ## Test status
 
-102 tests across 12 files pass. Coverage: 97.35% statements, 87.17% branches,
-100% functions, 99% lines. The remaining uncovered lines are defensive
-internal guards that a valid graph cannot reach; see docs/verification.md.
+116 tests across 14 files pass. Coverage: 95.93% statements, 80.35% branches,
+98.7% functions, 99.15% lines. The remaining uncovered lines are mostly
+defensive internal guards; see docs/verification.md.
 
 ## License
 

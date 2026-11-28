@@ -1,0 +1,3982 @@
+{
+  "dataset": {
+    "components": 60,
+    "dependencies": 107,
+    "telemetry": 600,
+    "changes": 36,
+    "rules": 6
+  },
+  "summary": {
+    "changes": 36,
+    "affectedComponents": 79,
+    "affectedMin": 0,
+    "affectedMax": 22,
+    "high": 12,
+    "degraded": 38,
+    "uncertain": 29,
+    "maxHopCount": 5,
+    "unreachableChangeIds": [
+      "CH002",
+      "CH004",
+      "CH005",
+      "CH006",
+      "CH008",
+      "CH012",
+      "CH014",
+      "CH015",
+      "CH016",
+      "CH017",
+      "CH018",
+      "CH019",
+      "CH021",
+      "CH023",
+      "CH024",
+      "CH028",
+      "CH029",
+      "CH030",
+      "CH032",
+      "CH033",
+      "CH034",
+      "CH035"
+    ]
+  },
+  "graph": {
+    "componentsWithoutConsumers": [
+      "S001",
+      "S003",
+      "S008",
+      "S009",
+      "S011",
+      "S013",
+      "S018",
+      "S019",
+      "S021",
+      "S023",
+      "S028",
+      "S029",
+      "S031",
+      "S033",
+      "S038",
+      "S039",
+      "S041",
+      "S043",
+      "S048",
+      "S049",
+      "S051",
+      "S053",
+      "S057",
+      "S058",
+      "S059"
+    ],
+    "cycles": [
+      {
+        "componentIds": [
+          "S032",
+          "S037"
+        ],
+        "edgeIds": [
+          "L056",
+          "L062"
+        ]
+      },
+      {
+        "componentIds": [
+          "S042",
+          "S047"
+        ],
+        "edgeIds": [
+          "L076",
+          "L082"
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "issues": []
+  },
+  "semantics": {
+    "officialRiskUsesTelemetry": false,
+    "outagePrediction": false
+  },
+  "results": [
+    {
+      "changeId": "CH001",
+      "root": {
+        "componentId": "S036",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S036"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S033",
+          "risk": "Degraded",
+          "hopCount": 1,
+          "componentIds": [
+            "S036",
+            "S033"
+          ],
+          "edgeIds": [
+            "L060"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L060",
+              "consumer_id": "S033",
+              "provider_id": "S036",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 0,
+        "degraded": 1,
+        "uncertain": 0,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH002",
+      "root": {
+        "componentId": "S033",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S033"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH003",
+      "root": {
+        "componentId": "S002",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S002"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S003",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S002",
+            "S003"
+          ],
+          "edgeIds": [
+            "L007"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L007",
+              "consumer_id": "S003",
+              "provider_id": "S002",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 1,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH004",
+      "root": {
+        "componentId": "S023",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S023"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH005",
+      "root": {
+        "componentId": "S057",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S057"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH006",
+      "root": {
+        "componentId": "S009",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S009"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH007",
+      "root": {
+        "componentId": "S002",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S002"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S001",
+          "risk": "Degraded",
+          "hopCount": 1,
+          "componentIds": [
+            "S002",
+            "S001"
+          ],
+          "edgeIds": [
+            "L003"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L003",
+              "consumer_id": "S001",
+              "provider_id": "S002",
+              "contract_type": "Data",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 0,
+        "degraded": 1,
+        "uncertain": 0,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH008",
+      "root": {
+        "componentId": "S001",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S001"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH009",
+      "root": {
+        "componentId": "S006",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S006"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S007",
+          "risk": "Degraded",
+          "hopCount": 1,
+          "componentIds": [
+            "S006",
+            "S007"
+          ],
+          "edgeIds": [
+            "L008"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S009",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S009"
+          ],
+          "edgeIds": [
+            "L008",
+            "L015"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L015",
+              "consumer_id": "S009",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S011",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S011"
+          ],
+          "edgeIds": [
+            "L008",
+            "L018"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L018",
+              "consumer_id": "S011",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S012",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S013",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S013"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L025"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L025",
+              "consumer_id": "S013",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S017",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S018",
+          "risk": "Uncertain",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S018"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L030"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L030",
+              "consumer_id": "S018",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S027",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S027"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L046"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L046",
+              "consumer_id": "S027",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S031",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S027",
+            "S031"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L046",
+            "L055"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L046",
+              "consumer_id": "S027",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L055",
+              "consumer_id": "S031",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S039",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S027",
+            "S039"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L046",
+            "L071"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L046",
+              "consumer_id": "S027",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L071",
+              "consumer_id": "S039",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S041",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S041"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L075"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L075",
+              "consumer_id": "S041",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S042",
+          "risk": "Degraded",
+          "hopCount": 5,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047",
+            "S042"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084",
+            "L076"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L076",
+              "consumer_id": "S042",
+              "provider_id": "S047",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S043",
+          "risk": "Degraded",
+          "hopCount": 5,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047",
+            "S043"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084",
+            "L080"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L080",
+              "consumer_id": "S043",
+              "provider_id": "S047",
+              "contract_type": "API",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S047",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S049",
+          "risk": "Degraded",
+          "hopCount": 5,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047",
+            "S049"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084",
+            "L087"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L087",
+              "consumer_id": "S049",
+              "provider_id": "S047",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S051",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S051"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L093"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L093",
+              "consumer_id": "S051",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S052",
+          "risk": "Uncertain",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S057",
+          "risk": "Uncertain",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052",
+            "S057"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097",
+            "L101"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L101",
+              "consumer_id": "S057",
+              "provider_id": "S052",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S058",
+          "risk": "Uncertain",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052",
+            "S058"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097",
+            "L104"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L104",
+              "consumer_id": "S058",
+              "provider_id": "S052",
+              "contract_type": "Data",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S059",
+          "risk": "Uncertain",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052",
+            "S059"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097",
+            "L106"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L106",
+              "consumer_id": "S059",
+              "provider_id": "S052",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 20,
+        "high": 0,
+        "degraded": 15,
+        "uncertain": 5,
+        "maxHopCount": 5
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH010",
+      "root": {
+        "componentId": "S040",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S040"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S031",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S040",
+            "S031"
+          ],
+          "edgeIds": [
+            "L054"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L054",
+              "consumer_id": "S031",
+              "provider_id": "S040",
+              "contract_type": "Event",
+              "strength": "Unknown",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S032",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S040",
+            "S037",
+            "S032"
+          ],
+          "edgeIds": [
+            "L064",
+            "L056"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L064",
+              "consumer_id": "S037",
+              "provider_id": "S040",
+              "contract_type": "Event",
+              "strength": "Unknown",
+              "evidence": "Inferred"
+            },
+            {
+              "edge_id": "L056",
+              "consumer_id": "S032",
+              "provider_id": "S037",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S037",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S040",
+            "S037"
+          ],
+          "edgeIds": [
+            "L064"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L064",
+              "consumer_id": "S037",
+              "provider_id": "S040",
+              "contract_type": "Event",
+              "strength": "Unknown",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S038",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S040",
+            "S037",
+            "S038"
+          ],
+          "edgeIds": [
+            "L064",
+            "L067"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L064",
+              "consumer_id": "S037",
+              "provider_id": "S040",
+              "contract_type": "Event",
+              "strength": "Unknown",
+              "evidence": "Inferred"
+            },
+            {
+              "edge_id": "L067",
+              "consumer_id": "S038",
+              "provider_id": "S037",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S039",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S040",
+            "S039"
+          ],
+          "edgeIds": [
+            "L069"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L069",
+              "consumer_id": "S039",
+              "provider_id": "S040",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 5,
+        "high": 1,
+        "degraded": 0,
+        "uncertain": 4,
+        "maxHopCount": 2
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH011",
+      "root": {
+        "componentId": "S026",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S026"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S021",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S021"
+          ],
+          "edgeIds": [
+            "L038",
+            "L035"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L035",
+              "consumer_id": "S021",
+              "provider_id": "S022",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S022",
+          "risk": "Degraded",
+          "hopCount": 1,
+          "componentIds": [
+            "S026",
+            "S022"
+          ],
+          "edgeIds": [
+            "L038"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S023",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S026",
+            "S023"
+          ],
+          "edgeIds": [
+            "L041"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L041",
+              "consumer_id": "S023",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S027",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S027"
+          ],
+          "edgeIds": [
+            "L038",
+            "L044"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L044",
+              "consumer_id": "S027",
+              "provider_id": "S022",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S028",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S028"
+          ],
+          "edgeIds": [
+            "L038",
+            "L047"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L047",
+              "consumer_id": "S028",
+              "provider_id": "S022",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S029",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S029"
+          ],
+          "edgeIds": [
+            "L038",
+            "L050"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L050",
+              "consumer_id": "S029",
+              "provider_id": "S022",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S031",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S027",
+            "S031"
+          ],
+          "edgeIds": [
+            "L038",
+            "L044",
+            "L055"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L044",
+              "consumer_id": "S027",
+              "provider_id": "S022",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L055",
+              "consumer_id": "S031",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S039",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S027",
+            "S039"
+          ],
+          "edgeIds": [
+            "L038",
+            "L044",
+            "L071"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L044",
+              "consumer_id": "S027",
+              "provider_id": "S022",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L071",
+              "consumer_id": "S039",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S049",
+          "risk": "Uncertain",
+          "hopCount": 3,
+          "componentIds": [
+            "S026",
+            "S022",
+            "S027",
+            "S049"
+          ],
+          "edgeIds": [
+            "L038",
+            "L044",
+            "L090"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L038",
+              "consumer_id": "S022",
+              "provider_id": "S026",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L044",
+              "consumer_id": "S027",
+              "provider_id": "S022",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L090",
+              "consumer_id": "S049",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 9,
+        "high": 0,
+        "degraded": 5,
+        "uncertain": 4,
+        "maxHopCount": 3
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH012",
+      "root": {
+        "componentId": "S011",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S011"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH013",
+      "root": {
+        "componentId": "S006",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S006"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S001",
+          "risk": "Degraded",
+          "hopCount": 1,
+          "componentIds": [
+            "S006",
+            "S001"
+          ],
+          "edgeIds": [
+            "L002"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L002",
+              "consumer_id": "S001",
+              "provider_id": "S006",
+              "contract_type": "Data",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S007",
+          "risk": "Degraded",
+          "hopCount": 1,
+          "componentIds": [
+            "S006",
+            "S007"
+          ],
+          "edgeIds": [
+            "L008"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S008",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S006",
+            "S008"
+          ],
+          "edgeIds": [
+            "L011"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L011",
+              "consumer_id": "S008",
+              "provider_id": "S006",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S009",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S006",
+            "S009"
+          ],
+          "edgeIds": [
+            "L013"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L013",
+              "consumer_id": "S009",
+              "provider_id": "S006",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S011",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S011"
+          ],
+          "edgeIds": [
+            "L008",
+            "L018"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L018",
+              "consumer_id": "S011",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S012",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S013",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S013"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L025"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L025",
+              "consumer_id": "S013",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S017",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S018",
+          "risk": "Uncertain",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S018"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L030"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L030",
+              "consumer_id": "S018",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S027",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S027"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L046"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L046",
+              "consumer_id": "S027",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S031",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S027",
+            "S031"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L046",
+            "L055"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L046",
+              "consumer_id": "S027",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L055",
+              "consumer_id": "S031",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S039",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S027",
+            "S039"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L046",
+            "L071"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L046",
+              "consumer_id": "S027",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L071",
+              "consumer_id": "S039",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S041",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S041"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L075"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L075",
+              "consumer_id": "S041",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S042",
+          "risk": "Degraded",
+          "hopCount": 5,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047",
+            "S042"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084",
+            "L076"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L076",
+              "consumer_id": "S042",
+              "provider_id": "S047",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S043",
+          "risk": "Degraded",
+          "hopCount": 5,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047",
+            "S043"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084",
+            "L080"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L080",
+              "consumer_id": "S043",
+              "provider_id": "S047",
+              "contract_type": "API",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S047",
+          "risk": "Degraded",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S049",
+          "risk": "Degraded",
+          "hopCount": 5,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S012",
+            "S047",
+            "S049"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L020",
+            "L084",
+            "L087"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L020",
+              "consumer_id": "S012",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L084",
+              "consumer_id": "S047",
+              "provider_id": "S012",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L087",
+              "consumer_id": "S049",
+              "provider_id": "S047",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S051",
+          "risk": "Degraded",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S051"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L093"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L093",
+              "consumer_id": "S051",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S052",
+          "risk": "Uncertain",
+          "hopCount": 3,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S057",
+          "risk": "Uncertain",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052",
+            "S057"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097",
+            "L101"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L101",
+              "consumer_id": "S057",
+              "provider_id": "S052",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S058",
+          "risk": "Uncertain",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052",
+            "S058"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097",
+            "L104"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L104",
+              "consumer_id": "S058",
+              "provider_id": "S052",
+              "contract_type": "Data",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S059",
+          "risk": "Uncertain",
+          "hopCount": 4,
+          "componentIds": [
+            "S006",
+            "S007",
+            "S017",
+            "S052",
+            "S059"
+          ],
+          "edgeIds": [
+            "L008",
+            "L029",
+            "L097",
+            "L106"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L008",
+              "consumer_id": "S007",
+              "provider_id": "S006",
+              "contract_type": "Event",
+              "strength": "Soft",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L029",
+              "consumer_id": "S017",
+              "provider_id": "S007",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L097",
+              "consumer_id": "S052",
+              "provider_id": "S017",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L106",
+              "consumer_id": "S059",
+              "provider_id": "S052",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 22,
+        "high": 1,
+        "degraded": 15,
+        "uncertain": 6,
+        "maxHopCount": 5
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH014",
+      "root": {
+        "componentId": "S056",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S056"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH015",
+      "root": {
+        "componentId": "S029",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S029"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH016",
+      "root": {
+        "componentId": "S058",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S058"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH017",
+      "root": {
+        "componentId": "S044",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S044"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH018",
+      "root": {
+        "componentId": "S011",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S011"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH019",
+      "root": {
+        "componentId": "S026",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S026"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH020",
+      "root": {
+        "componentId": "S045",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S045"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S048",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S045",
+            "S048"
+          ],
+          "edgeIds": [
+            "L085"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L085",
+              "consumer_id": "S048",
+              "provider_id": "S045",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 1,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH021",
+      "root": {
+        "componentId": "S040",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S040"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH022",
+      "root": {
+        "componentId": "S052",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S052"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S057",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S052",
+            "S057"
+          ],
+          "edgeIds": [
+            "L101"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L101",
+              "consumer_id": "S057",
+              "provider_id": "S052",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 1,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH023",
+      "root": {
+        "componentId": "S042",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S042"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH024",
+      "root": {
+        "componentId": "S046",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S046"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH025",
+      "root": {
+        "componentId": "S034",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S034"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S039",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S034",
+            "S039"
+          ],
+          "edgeIds": [
+            "L070"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L070",
+              "consumer_id": "S039",
+              "provider_id": "S034",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 1,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH026",
+      "root": {
+        "componentId": "S060",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S060"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S051",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S060",
+            "S051"
+          ],
+          "edgeIds": [
+            "L092"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L092",
+              "consumer_id": "S051",
+              "provider_id": "S060",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 1,
+        "high": 1,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 1
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH027",
+      "root": {
+        "componentId": "S060",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S060"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S052",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S060",
+            "S052"
+          ],
+          "edgeIds": [
+            "L094"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L094",
+              "consumer_id": "S052",
+              "provider_id": "S060",
+              "contract_type": "Auth",
+              "strength": "Unknown",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S057",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S060",
+            "S052",
+            "S057"
+          ],
+          "edgeIds": [
+            "L094",
+            "L101"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L094",
+              "consumer_id": "S052",
+              "provider_id": "S060",
+              "contract_type": "Auth",
+              "strength": "Unknown",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L101",
+              "consumer_id": "S057",
+              "provider_id": "S052",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S058",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S060",
+            "S052",
+            "S058"
+          ],
+          "edgeIds": [
+            "L094",
+            "L104"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L094",
+              "consumer_id": "S052",
+              "provider_id": "S060",
+              "contract_type": "Auth",
+              "strength": "Unknown",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L104",
+              "consumer_id": "S058",
+              "provider_id": "S052",
+              "contract_type": "Data",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S059",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S060",
+            "S052",
+            "S059"
+          ],
+          "edgeIds": [
+            "L094",
+            "L106"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L094",
+              "consumer_id": "S052",
+              "provider_id": "S060",
+              "contract_type": "Auth",
+              "strength": "Unknown",
+              "evidence": "Confirmed"
+            },
+            {
+              "edge_id": "L106",
+              "consumer_id": "S059",
+              "provider_id": "S052",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 4,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 4,
+        "maxHopCount": 2
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH028",
+      "root": {
+        "componentId": "S059",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S059"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH029",
+      "root": {
+        "componentId": "S039",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S039"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH030",
+      "root": {
+        "componentId": "S058",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S058"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH031",
+      "root": {
+        "componentId": "S024",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S024"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S021",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S024",
+            "S022",
+            "S021"
+          ],
+          "edgeIds": [
+            "L040",
+            "L035"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L040",
+              "consumer_id": "S022",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            },
+            {
+              "edge_id": "L035",
+              "consumer_id": "S021",
+              "provider_id": "S022",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S022",
+          "risk": "Uncertain",
+          "hopCount": 1,
+          "componentIds": [
+            "S024",
+            "S022"
+          ],
+          "edgeIds": [
+            "L040"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L040",
+              "consumer_id": "S022",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S027",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S024",
+            "S027"
+          ],
+          "edgeIds": [
+            "L045"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L045",
+              "consumer_id": "S027",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S028",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S024",
+            "S022",
+            "S028"
+          ],
+          "edgeIds": [
+            "L040",
+            "L047"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L040",
+              "consumer_id": "S022",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            },
+            {
+              "edge_id": "L047",
+              "consumer_id": "S028",
+              "provider_id": "S022",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            }
+          ]
+        },
+        {
+          "componentId": "S029",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S024",
+            "S022",
+            "S029"
+          ],
+          "edgeIds": [
+            "L040",
+            "L050"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L040",
+              "consumer_id": "S022",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Inferred"
+            },
+            {
+              "edge_id": "L050",
+              "consumer_id": "S029",
+              "provider_id": "S022",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S031",
+          "risk": "High",
+          "hopCount": 2,
+          "componentIds": [
+            "S024",
+            "S027",
+            "S031"
+          ],
+          "edgeIds": [
+            "L045",
+            "L055"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L045",
+              "consumer_id": "S027",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L055",
+              "consumer_id": "S031",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S039",
+          "risk": "High",
+          "hopCount": 2,
+          "componentIds": [
+            "S024",
+            "S027",
+            "S039"
+          ],
+          "edgeIds": [
+            "L045",
+            "L071"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L045",
+              "consumer_id": "S027",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L071",
+              "consumer_id": "S039",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S049",
+          "risk": "Uncertain",
+          "hopCount": 2,
+          "componentIds": [
+            "S024",
+            "S027",
+            "S049"
+          ],
+          "edgeIds": [
+            "L045",
+            "L090"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L045",
+              "consumer_id": "S027",
+              "provider_id": "S024",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L090",
+              "consumer_id": "S049",
+              "provider_id": "S027",
+              "contract_type": "API",
+              "strength": "Unknown",
+              "evidence": "Observed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 8,
+        "high": 3,
+        "degraded": 0,
+        "uncertain": 5,
+        "maxHopCount": 2
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH032",
+      "root": {
+        "componentId": "S052",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S052"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH033",
+      "root": {
+        "componentId": "S024",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S024"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH034",
+      "root": {
+        "componentId": "S001",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S001"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH035",
+      "root": {
+        "componentId": "S011",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S011"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [],
+      "summary": {
+        "totalAffected": 0,
+        "high": 0,
+        "degraded": 0,
+        "uncertain": 0,
+        "maxHopCount": 0
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    },
+    {
+      "changeId": "CH036",
+      "root": {
+        "componentId": "S034",
+        "risk": "High",
+        "hopCount": 0,
+        "componentIds": [
+          "S034"
+        ],
+        "edgeIds": []
+      },
+      "impacts": [
+        {
+          "componentId": "S032",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S034",
+            "S032"
+          ],
+          "edgeIds": [
+            "L058"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L058",
+              "consumer_id": "S032",
+              "provider_id": "S034",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S037",
+          "risk": "Degraded",
+          "hopCount": 2,
+          "componentIds": [
+            "S034",
+            "S032",
+            "S037"
+          ],
+          "edgeIds": [
+            "L058",
+            "L062"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L058",
+              "consumer_id": "S032",
+              "provider_id": "S034",
+              "contract_type": "Data",
+              "strength": "Hard",
+              "evidence": "Observed"
+            },
+            {
+              "edge_id": "L062",
+              "consumer_id": "S037",
+              "provider_id": "S032",
+              "contract_type": "Auth",
+              "strength": "Soft",
+              "evidence": "Observed"
+            }
+          ]
+        },
+        {
+          "componentId": "S038",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S034",
+            "S038"
+          ],
+          "edgeIds": [
+            "L066"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L066",
+              "consumer_id": "S038",
+              "provider_id": "S034",
+              "contract_type": "Auth",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        },
+        {
+          "componentId": "S039",
+          "risk": "High",
+          "hopCount": 1,
+          "componentIds": [
+            "S034",
+            "S039"
+          ],
+          "edgeIds": [
+            "L070"
+          ],
+          "pathDependencies": [
+            {
+              "edge_id": "L070",
+              "consumer_id": "S039",
+              "provider_id": "S034",
+              "contract_type": "Event",
+              "strength": "Hard",
+              "evidence": "Confirmed"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "totalAffected": 4,
+        "high": 3,
+        "degraded": 1,
+        "uncertain": 0,
+        "maxHopCount": 2
+      },
+      "semantics": {
+        "direction": "provider-to-consumer",
+        "pathRule": "weakest-edge",
+        "alternativePathRule": "strongest-path-wins",
+        "outagePrediction": false
+      }
+    }
+  ]
+}

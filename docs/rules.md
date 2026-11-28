@@ -1,6 +1,6 @@
 # PS-04 rules as implemented
 
-This is the executable interpretation used by AEGIS CORE 0.1. It follows the
+This is the executable interpretation used by AEGIS CORE 0.2. It follows the
 mission rules exactly; where the source text is silent, the choice is stated
 explicitly and covered by a test.
 
@@ -71,6 +71,8 @@ Missing is never treated as safe. `Unknown` is never silently promoted.
   paths from the root.
 - The winning path is the one with that strongest risk, then the fewest hops,
   then the lexicographically smallest edge-ID sequence.
+- The changed component (the root) is always `High` at hop 0, independent of
+  any path. It is reported separately and excluded from `impacts`.
 
 This is a widest-path (maximum-bottleneck) problem over three ordered risk
 levels. The engine runs three descending BFS passes: `High`, `Degraded`,
@@ -89,11 +91,14 @@ Adjacency is sorted by `edge_id` before traversal, so BFS discovery order
 realizes the lexicographic tie-break. A component-ID tie-break is unnecessary;
 edge IDs are unique within a validated dataset.
 
-## R6 - root
+## R6 - simulated risk, not an outage prediction
 
-The changed component is always reported as `High` at hop 0 with its own
-single-element path. It is excluded from `impacts` and from `totalAffected`,
-even when a cycle returns to it.
+The emitted risk levels are simulated exposure under the declared dependency,
+strength, and evidence rules. They are not probabilities and do not predict a
+real outage. The result therefore always sets `semantics.outagePrediction` to
+`false`; no telemetry, criticality, urgency, or owner data changes that.
+
+The root's always-`High` status is part of R5, not a separate R6 root rule.
 
 ## Invariants
 

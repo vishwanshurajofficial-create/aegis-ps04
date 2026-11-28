@@ -1,7 +1,9 @@
 # Verification
 
-All data below was produced locally in this repository. No workbook record or
-JURY-only validation file was used.
+All data below was produced locally in this repository. Unit and differential
+tests use synthetic fixtures. The participant workbook was read only by the
+practice command described below; `JURY_ONLY_Validation.xlsx` was not read or
+used.
 
 ## Environment
 
@@ -13,6 +15,7 @@ JURY-only validation file was used.
 | Vitest | 5.1.2 |
 | @vitest/coverage-v8 | 5.1.2 |
 | zod | 4.6.7 |
+| @e965/xlsx | 0.20.3 |
 | @types/node | 26.6.11 |
 
 ## Gate results
@@ -21,18 +24,20 @@ JURY-only validation file was used.
 | --- | --- |
 | `npm run typecheck` | exit 0, no diagnostics |
 | `npm run build` | exit 0, `dist/` produced |
-| `npm test` | exit 0, 12 files, 102 tests passed |
-| `npm run test:coverage` | exit 0, 102 passed |
+| `npm test` | exit 0, 14 files, 116 tests passed |
+| `npm run test:coverage` | exit 0, 116 passed |
 
 Coverage from V8:
 
 | Scope | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- |
-| All files | 97.35% | 87.17% | 100% | 99% |
+| All files | 95.93% | 80.35% | 98.7% | 99.15% |
 | src/domain | 100% | 100% | 100% | 100% |
 | src/engine | 97.05% | 91.66% | 100% | 96.55% |
 | src/graph | 95.45% | 85% | 100% | 100% |
-| src/validation | 97.8% | 84.21% | 100% | 100% |
+| src/practice | 95.34% | 80.43% | 95.83% | 100% |
+| src/validation | 97.84% | 84.21% | 100% | 100% |
+| src/workbook | 93.2% | 73.77% | 100% | 98.73% |
 
 `src/index.ts` reports 0% because it contains only re-exports and therefore no
 executable statements. That is a measurement artifact, not dead code.
@@ -48,11 +53,13 @@ executable statements. That is a measurement artifact, not dead code.
 | `path-risk.test.ts` | 9 | weakest edge, strongest path, hop/edge tie-breaks |
 | `cycles.test.ts` | 9 | self-loop, reciprocal, multi-node, root-return, exits |
 | `missing-data.test.ts` | 7 | missing/unknown strength and evidence, blank contracts |
-| `validation.test.ts` | 22 | schema, enum, duplicate, endpoint, rule, telemetry errors |
+| `validation.test.ts` | 23 | schema, enum, duplicate, endpoint, rule, telemetry errors |
 | `deterministic-output.test.ts` | 4 | repeated runs and permuted input order |
 | `rule-isolation.test.ts` | 6 | criticality, owner, urgency, telemetry isolation |
 | `analyze-change.test.ts` | 9 | exact result shape, sorting, root, unknown IDs, forged data |
 | `differential.test.ts` | 1 | 80 randomized graphs vs exhaustive path enumeration |
+| `workbook.test.ts` | 9 | sheet/header/cell/type/count/endpoint adapter failures |
+| `practice-report.test.ts` | 4 | totals, cycles, leaves, empty report, determinism |
 
 ## Adversarial checks
 
@@ -71,6 +78,10 @@ executable statements. That is a measurement artifact, not dead code.
 - Invalid enums, duplicate IDs, bad endpoints, missing rules, invalid
   timestamps, negative telemetry, and malformed records all fail loudly.
 - Telemetry observations never create edges and never change risk.
+- The workbook adapter rejects wrong/missing sheets, headers, columns, merged
+  cells, formulas, dates, booleans, unsupported cells, blank required cells,
+  blank rows, and participant row-count mismatches.
+- The participant workbook itself passes the adapter, and all 36 changes run.
 
 ## Differential check
 
@@ -97,17 +108,23 @@ production BFS. The test also asserts that the sample is non-vacuous (more than
   string ID when the ID itself parsed.
 - `adjacency.ts` line 10 is the equal-edge-ID branch, unreachable because
   duplicate edge IDs are rejected during validation.
+- `read-workbook.ts` line 194 is the success return after the participant count
+  loop; unit fixtures hit the mismatch path, while the real workbook exercises
+  success outside the coverage run.
 
-These are defensive checks, not untested business rules.
+These are implementation guards and error paths, not untested business rules.
 
 ## Untested assumptions and known gaps
 
-- No workbook adapter exists, so column-to-field mapping and source-data
-  conformance are unverified by design. Tests use synthetic fixtures only.
+- The participant workbook passed structural ingestion (60/107/600/36/6) and
+  all 36 changes ran. This does not compare results with jury answers or hidden
+  validation data.
 - The cycle fixtures reuse the mandated IDs but their attributes are synthetic;
   they prove termination, not workbook content.
-- Performance is reasoned about (`O(E log E + V + E)`) but not benchmarked on
-  the real dataset size. No memory profile was run.
+- Runtime is a single local observation (about 40 ms load, 0.8 ms analysis, and
+  17.7 MB heap after analysis). It is not a load or stress benchmark.
+- The adapter pins the published sheet names, headers, and row counts; a
+  different participant pack requires a deliberate adapter change.
 - Timestamps accept exactly `YYYY-MM-DD HH:mm:ss` in IST with a real calendar
   day; timezone offsets and other formats are rejected.
 - Numeric ID formats are not constrained beyond non-empty strings; ordering
@@ -115,5 +132,6 @@ These are defensive checks, not untested business rules.
   output, though correctness does not depend on the padding.
 - The engine is pure and single-threaded; concurrent use of one engine is safe
   because it holds only immutable maps, but this was not stress-tested.
-- Passing tests do not prove agreement with the real PS-04 workbook or the
-  hidden validation set. They prove conformance to the stated R1-R6 contract.
+- No hidden validation set or jury answer was read. Passing tests and the
+  participant run prove conformance to the stated R1-R6 contract, not agreement
+  with withheld expected answers.

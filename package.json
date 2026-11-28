@@ -1,8 +1,8 @@
 {
   "name": "aegis-ps04",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "AEGIS CORE 0.1 - deterministic change-impact engine for PS-04 (Before It Breaks)",
+  "description": "AEGIS CORE 0.2 - deterministic change-impact engine and workbook ingestion for PS-04 (Before It Breaks)",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -22,10 +22,12 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "practice": "node scripts/run-practice.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {
+    "@e965/xlsx": "^0.20.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -93,6 +93,12 @@ export function validateDataset(input: unknown): Dataset {
     "Change",
     "change_id",
   );
+  assertUnique(
+    telemetry.map((record) => record.observation_id),
+    "DUPLICATE_OBSERVATION_ID",
+    "Telemetry",
+    "observation_id",
+  );
 
   const known = new Set(components.map((record) => record.component_id));
   for (const dependency of dependencies) {
