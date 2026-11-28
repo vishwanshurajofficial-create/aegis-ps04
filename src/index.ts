@@ -16,3 +16,4 @@ export * from "./engine/analyze-change.js";
 export * from "./workbook/read-workbook.js";
 export * from "./practice/practice-report.js";
 export * from "./intelligence/telemetry/index.js";
+export * from "./intelligence/uncertainty/index.js";

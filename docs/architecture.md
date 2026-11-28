@@ -16,6 +16,16 @@ Separate intelligence path (read-only over the same Dataset):
   -> reconcileTelemetry (declared/observed directed pair reconciliation)
   -> buildTelemetryReconciliationReport (deterministic JSON)
   -> renderTelemetryMarkdown (evidence report)
+
+Isolated uncertainty path (the official engine remains the oracle):
+  -> createUncertaintyFrontier(dataset).analyzeChange(changeId)
+     -> official analyzeChange baseline
+     -> R4 uncertain edges + R2/R3 structural relevance + telemetry context
+     -> one cloned Hard/Confirmed promotion per relevant edge
+     -> compareImpactResults + deterministic outcome ranking
+  -> createCounterfactualEngine(dataset).evaluate(changeId, scenario)
+     -> validate scenario -> clone overlay -> official analyzeChange -> diff
+     -> HYPOTHETICAL result, never a dataset mutation
 ```
 
 The public surface is deliberately small:
@@ -30,6 +40,14 @@ buildPracticeReport(dataset: Dataset, results: ChangeImpactResult[]): PracticeRe
 reconcileTelemetry(dataset: Dataset): TelemetryReconciliationReport
 createTelemetryExplorer(dataset: Dataset): TelemetryExplorer
 renderTelemetryMarkdown(report, dataset): string
+createUncertaintyFrontier(dataset: Dataset): UncertaintyFrontier
+frontier.analyzeChange(changeId: string): UncertaintyFrontierResult
+createCounterfactualEngine(dataset: Dataset): CounterfactualEngine
+engine.evaluate(changeId: string, scenario: CounterfactualScenario): CounterfactualResult
+applyScenarioOverlay(dataset: Dataset, scenario: CounterfactualScenario): Dataset
+compareImpactResults(baseline, scenario): ImpactDelta
+renderUncertaintyFrontierMarkdown(result): string
+renderCounterfactualMarkdown(result): string
 ```
 
 `createImpactEngine` fails fast on an unknown change and defends against a
@@ -62,6 +80,16 @@ forged dataset whose change references a missing component.
 | `src/intelligence/telemetry/statistics.ts` | deterministic scope/summary, median, nearest-rank percentile |
 | `src/intelligence/telemetry/report-builder.ts` | invariant checks, JSON report, Markdown evidence report |
 | `src/intelligence/telemetry/index.ts` | public telemetry intelligence surface |
+| `src/intelligence/uncertainty/types.ts` | frontier, scenario, path-diff, and counterfactual result vocabulary |
+| `src/intelligence/uncertainty/schemas.ts` | strict Zod scenario/operation schema and typed validation error |
+| `src/intelligence/uncertainty/scenario-validation.ts` | known-edge, duplicate/contradictory, empty, and ordering checks |
+| `src/intelligence/uncertainty/scenario-overlay.ts` | immutable cloned dataset with overrides/exclusions |
+| `src/intelligence/uncertainty/impact-diff.ts` | non-root added/removed/risk/path delta |
+| `src/intelligence/uncertainty/counterfactual-engine.ts` | validate, overlay, official re-analysis, `HYPOTHETICAL` result |
+| `src/intelligence/uncertainty/frontier-analysis.ts` | uncertain-edge collection, R2/R3 relevance, isolated promotions, ranking |
+| `src/intelligence/uncertainty/frontier.ts` | `createUncertaintyFrontier` factory |
+| `src/intelligence/uncertainty/sensitivity-analysis.ts` | public frontier analysis entry point |
+| `src/intelligence/uncertainty/report-builder.ts` | deterministic frontier and counterfactual Markdown |
 
 ## Validation boundary
 
@@ -133,6 +161,35 @@ pair is reported as `OBSERVED_NOT_DECLARED` and remains outside the official
 graph. A declared pair without a matching observation is reported as
 `DECLARED_NOT_OBSERVED_IN_SAMPLE`, never as a dead dependency.
 
+## Uncertainty and counterfactual boundary
+
+The uncertainty subsystem is an experiment layer over the unchanged official
+engine. R4 uncertainty, telemetry observation coverage, and hypothetical
+assumptions are three separate fields; none is collapsed into a confidence
+score. Telemetry is read through `createTelemetryExplorer` and aggregated for
+context only.
+
+Structural relevance uses `reachableStates` with the same phase predicate as the
+official traversal: R2 applies in `INITIAL`, R3 applies in `DOWNSTREAM`. It does
+not filter by edge risk, because a weak edge can be structurally relevant even
+when a stronger alternative dominates it. This is why
+`NO_CHANGE_TO_BEST_RESULT` is a valid outcome and is never labeled unreachable.
+
+For each relevant uncertain edge the frontier evaluates exactly one scenario
+that overrides that edge to `Hard` and `Confirmed`. The baseline is computed
+once, but each promotion gets a fresh cloned overlay and engine. Scenarios are
+therefore independent and cannot leak into one another.
+
+`applyScenarioOverlay` clones the whole dataset and applies only named fields of
+named edges. Omitted override fields preserve the original; explicit `null`
+removes the value for that scenario. `EXCLUDE_DEPENDENCY` removes the edge from
+the clone only. Endpoints are never editable. `compareImpactResults` filters the
+root, compares by component ID, and sorts every delta section.
+
+Every counterfactual result carries `classification: "HYPOTHETICAL"` and
+false disclaimers for facts, telemetry-established dependency, and outage
+prediction. Official benchmark reports are never overwritten.
+
 ## Complexity
 
 Let `V` be components and `E` dependencies.
@@ -149,6 +206,13 @@ For telemetry reconciliation, with `D` dependency records, `T` observations, and
 from latency sorting, reconciliation is `O(D + T)`, report ordering is
 `O(P log P)`, and memory is `O(D + T + P)`.
 
+For the uncertainty frontier, the baseline is one official analysis and the
+reachability check is one state-expanded traversal. If `U` uncertain edges are
+relevant, the frontier runs `U` isolated analyses; total time is
+`O((U + 1) * (V + E))` plus sorting, and memory is `O(V + E)` per analysis. This
+is deliberately simple and bounded by the participant dataset; batching all
+promotions would break isolation and make the result harder to audit.
+
 The risk scale is fixed at three levels. A generic widest-path priority queue
 would add code and tie-break complexity for no asymptotic gain here; the
 three-pass BFS is smaller and makes the R5 ordering auditable.
@@ -164,7 +228,12 @@ state. Deterministic inputs come from:
 - final impacts sorted by `componentId`;
 - fixed semantics literals and summary counts;
 - telemetry pairs sorted by consumer, provider, and status;
-- declared edges and observation IDs sorted before aggregation.
+- declared edges and observation IDs sorted before aggregation;
+- uncertain edges sorted by `edge_id` before promotion;
+- scenario operations applied in `edge_id` order;
+- frontier entries ranked by outcome, difference count, then `edge_id`;
+- delta sections sorted by component ID;
+- report JSON/Markdown contains no timestamp or random identifier.
 
 The test suite analyzes permuted component/dependency/change/rule arrays and
 asserts byte-identical JSON.
@@ -181,3 +250,10 @@ asserts byte-identical JSON.
 - Unknown extra fields on records are ignored by Zod rather than rejected.
   Upgrade to `.strict()` when a second producer is added and field drift
   becomes a real risk.
+- The frontier recomputes an engine per relevant promotion instead of caching
+  intermediate results. At 107 dependencies and 33 uncertain edges this is
+  negligible; upgrade if the dataset or frontier grows by orders of magnitude.
+- Single-edge promotion can never add an affected component under official
+  traversal, because the uncertain edge is already traversable in the baseline.
+  `CHANGES_AFFECTED_SET` remains a supported delta outcome for explicit
+  contract scenarios, not a fabricated frontier claim.

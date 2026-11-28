@@ -1,11 +1,12 @@
-# AEGIS INTELLIGENCE 0.3A
+# AEGIS INTELLIGENCE 0.3B
 
 Deterministic, cycle-safe change-impact engine for the PS-04 rules R1-R6, with
-strict participant-workbook ingestion and evidence-based telemetry
-reconciliation. Given a validated dependency dataset and a change ID, it reports
-which consumers are affected, at what official risk, and through which
-dependency path. Separately, it compares declared directed pairs with observed
-telemetry interactions without changing the official graph.
+strict participant-workbook ingestion, evidence-based telemetry reconciliation,
+and isolated counterfactual analysis. Given a validated dependency dataset and a
+change ID, it reports which consumers are affected, at what official risk, and
+through which dependency path. It can also rank uncertain dependencies and test
+what would change if one dependency were resolved, without mutating the official
+dataset.
 
 Local-first. No network calls, no dashboard, no LLM, no probability model.
 
@@ -24,6 +25,8 @@ npm test              # full Vitest suite
 npm run test:coverage # suite + V8 coverage report
 npm run build && npm run practice -- /path/to/PS04_Before_It_Breaks.xlsx
 npm run build && npm run reconcile:telemetry -- /path/to/PS04_Before_It_Breaks.xlsx
+npm run uncertainty:frontier -- /path/to/PS04_Before_It_Breaks.xlsx --change CH009
+npm run counterfactual -- /path/to/PS04_Before_It_Breaks.xlsx --change CH009 --scenario scenarios/L097-hard-confirmed.json
 ```
 
 ## Usage
@@ -132,6 +135,45 @@ The pure report and explorer are separate from `analyzeChange`. See
 [docs/telemetry-reconciliation.md](docs/telemetry-reconciliation.md) for the
 pair identity, aggregation, percentile, evidence, and isolation contract.
 
+## Uncertainty frontier
+
+```ts
+import { createUncertaintyFrontier } from "aegis-ps04";
+
+const report = createUncertaintyFrontier(dataset).analyzeChange("CH009");
+```
+
+The frontier lists every R4-`Uncertain` dependency, keeps telemetry coverage as
+separate context, and determines structural relevance from the same
+state-expanded traversal used by the official engine. Each relevant edge gets one
+isolated hypothetical promotion to `Hard` and `Confirmed`; all edges are never
+promoted together. Outcomes distinguish an affected-set change, a risk change, a
+path change, and `NO_CHANGE_TO_BEST_RESULT`. The latter is not an unreachable
+finding: a stronger alternative path can dominate a relevant edge.
+
+Run `npm run uncertainty:frontier -- <workbook> --change CH009` to write
+`reports/uncertainty/CH009.json` and `.md`. See
+[docs/uncertainty-frontier.md](docs/uncertainty-frontier.md).
+
+## Counterfactual analysis
+
+```ts
+import { createCounterfactualEngine } from "aegis-ps04";
+
+const result = createCounterfactualEngine(dataset).evaluate("CH009", scenario);
+```
+
+A scenario contains one or more `OVERRIDE_DEPENDENCY` and/or
+`EXCLUDE_DEPENDENCY` operations. Overrides change only the named fields; omitted
+fields preserve the original, explicit `null` simulates a missing/unknown value,
+and endpoints cannot be reassigned. The overlay is a clone, so the original
+dataset, official baseline, telemetry, and benchmark reports are untouched.
+Every result is labeled `HYPOTHETICAL`.
+
+Run `npm run counterfactual -- <workbook> --change CH009 --scenario ./scenario.json`
+to write `reports/counterfactual/<scenarioId>.json` and `.md`. See
+[docs/counterfactual-analysis.md](docs/counterfactual-analysis.md).
+
 ## Result shape
 
 ```ts
@@ -203,6 +245,9 @@ alter R1-R6.
 
 Full details: [docs/rules.md](docs/rules.md).
 Workbook contract and report definitions: [docs/workbook.md](docs/workbook.md).
+Telemetry reconciliation: [docs/telemetry-reconciliation.md](docs/telemetry-reconciliation.md).
+Uncertainty frontier: [docs/uncertainty-frontier.md](docs/uncertainty-frontier.md).
+Counterfactual analysis: [docs/counterfactual-analysis.md](docs/counterfactual-analysis.md).
 Architecture and trade-offs: [docs/architecture.md](docs/architecture.md).
 Verification evidence: [docs/verification.md](docs/verification.md).
 
@@ -216,10 +261,12 @@ src/engine/      edge risk, change normalization, path selection, analysis
 src/workbook/    strict XLSX -> Dataset adapter, participant count check
 src/practice/    deterministic practice totals, cycles, report shape
 src/intelligence/telemetry/  pair reconciliation, aggregates, explorer, reports
-scripts/         practice and reconciliation runners
-reports/         practice results, reconciliation results, observed runtime
+src/intelligence/uncertainty/  frontier, scenarios, overlay, diff, counterfactual reports
+scripts/         practice, reconciliation, frontier, and scenario runners
+reports/         practice, reconciliation, uncertainty, counterfactual, runtime
+scenarios/       reproducible counterfactual scenario inputs
 tests/           unit, integration, adversarial, differential tests
-docs/            rules, workbook, telemetry reconciliation, architecture, verification
+docs/            rules, workbook, telemetry, uncertainty, counterfactuals, architecture, verification
 ```
 
 ## Scope and limitations
@@ -236,13 +283,17 @@ docs/            rules, workbook, telemetry reconciliation, architecture, verifi
 - Telemetry reconciliation is evidence-based reconciliation of the supplied
   synthetic dependency and telemetry records, not real-world architecture
   discovery. `OBSERVED_NOT_DECLARED` pairs are candidates only.
+- Frontier promotions and counterfactual results are hypothetical. They do not
+  change R4 facts, establish that an assumption is true, or authorize a
+  production change.
 - Output is deterministic for the same validated dataset: impacts are sorted,
-  edge lists are sorted, and path tie-breaks are explicit.
+  edge lists are sorted, path tie-breaks are explicit, and reports contain no
+  timestamps or random IDs.
 
 ## Test status
 
-132 tests across 15 files pass. Coverage: 95.00% statements, 79.59% branches,
-99.24% functions, 97.09% lines. The remaining uncovered lines are mostly
+160 tests across 16 files pass. Coverage: 95.71% statements, 82.60% branches,
+97.42% functions, 97.87% lines. The remaining uncovered lines are mostly
 defensive internal guards; see docs/verification.md.
 
 ## License

@@ -1,0 +1,16 @@
+{
+  "scenarioId": "L017-HARD-CONFIRMED-NO-CHANGE",
+  "title": "Resolve L017 as Hard and Confirmed",
+  "description": "Hypothetical single-edge promotion expected to leave the selected best result unchanged.",
+  "operations": [
+    {
+      "type": "OVERRIDE_DEPENDENCY",
+      "edgeId": "L017",
+      "assumptionReason": "Hypothetically resolve this dependency as Hard and Confirmed",
+      "overrides": {
+        "strength": "Hard",
+        "evidence": "Confirmed"
+      }
+    }
+  ]
+}

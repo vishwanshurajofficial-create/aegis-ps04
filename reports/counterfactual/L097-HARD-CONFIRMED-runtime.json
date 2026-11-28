@@ -1,0 +1,12 @@
+{
+  "node": "v24.21.0",
+  "workbook": "PS04_Before_It_Breaks.xlsx",
+  "scenarioId": "L097-HARD-CONFIRMED",
+  "changeId": "CH009",
+  "loadMs": 41.43,
+  "evaluateMs": 2.234,
+  "totalMs": 43.858,
+  "heapUsedBeforeBytes": 13532648,
+  "heapUsedAfterBytes": 20042768,
+  "rssAfterBytes": 91586560
+}

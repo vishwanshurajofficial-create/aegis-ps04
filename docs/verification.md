@@ -2,8 +2,8 @@
 
 All data below was produced locally in this repository. Unit and differential
 tests use synthetic fixtures. The participant workbook was read only by the
-practice and telemetry-reconciliation commands described below;
-`JURY_ONLY_Validation.xlsx` was not read or used.
+practice, telemetry-reconciliation, uncertainty-frontier, and counterfactual
+commands described below; `JURY_ONLY_Validation.xlsx` was not read or used.
 
 ## Environment
 
@@ -24,20 +24,23 @@ practice and telemetry-reconciliation commands described below;
 | --- | --- |
 | `npm run typecheck` | exit 0, no diagnostics |
 | `npm run build` | exit 0, `dist/` produced |
-| `npm test` | exit 0, 15 files, 132 tests passed |
-| `npm run test:coverage` | exit 0, 132 passed |
+| `npm test` | exit 0, 16 files, 160 tests passed |
+| `npm run test:coverage` | exit 0, 160 passed |
 | `npm run reconcile:telemetry -- <workbook>` | exit 0, 600 observations accounted for |
+| `npm run uncertainty:frontier -- <workbook> --change CH009` | exit 0, 33 uncertain, 6 relevant, 4 outcome-changing |
+| `npm run counterfactual -- <workbook> --change CH009 --scenario scenarios/L097-hard-confirmed.json` | exit 0, 3 risk changes, 0 set changes |
 
 Coverage from V8:
 
 | Scope | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- |
-| All files | 95.00% | 79.59% | 99.24% | 97.09% |
+| All files | 95.71% | 82.60% | 97.42% | 97.87% |
 | src/domain | 100% | 100% | 100% | 100% |
 | src/engine | 97.05% | 91.66% | 100% | 96.55% |
 | src/graph | 95.45% | 85% | 100% | 100% |
 | src/practice | 95.34% | 80.43% | 95.83% | 100% |
 | src/intelligence/telemetry | 93.24% | 77.57% | 100% | 93.43% |
+| src/intelligence/uncertainty | 97.56% | 91.60% | 93.54% | 100% |
 | src/validation | 97.84% | 84.21% | 100% | 100% |
 | src/workbook | 93.2% | 73.77% | 100% | 98.73% |
 
@@ -63,6 +66,7 @@ executable statements. That is a measurement artifact, not dead code.
 | `workbook.test.ts` | 9 | sheet/header/cell/type/count/endpoint adapter failures |
 | `practice-report.test.ts` | 4 | totals, cycles, leaves, empty report, determinism |
 | `telemetry-reconciliation.test.ts` | 16 | direction, parallel edges, aggregation, percentiles, evidence, determinism, isolation, Markdown, report invariants |
+| `uncertainty-counterfactual.test.ts` | 28 | R4 reasons, R2/R3 relevance, isolated promotions, outcomes, scenario schema/overrides/exclusions, immutable overlay, delta, telemetry isolation, deterministic reports |
 
 ## Adversarial checks
 
@@ -97,6 +101,22 @@ executable statements. That is a measurement artifact, not dead code.
   declared-and-observed, 2 declared-not-observed-in-sample, and 0
   observed-not-declared; all 600 observations are accounted for.
 - Reconciliation JSON is byte-identical across repeated runs.
+- The frontier promotes one uncertain edge per scenario and never all at once;
+  an edge outside the R2/R3 reachable region is `NOT_RELEVANT`, while a
+  reachable edge dominated by a stronger path is `NO_CHANGE_TO_BEST_RESULT`, not
+  unreachable.
+- Scenario operations reject unknown edges, duplicates, contradictory
+  operations, empty operation lists, blank IDs/reasons, invalid enums, and
+  unknown fields; omitted overrides preserve originals and explicit `null`
+  removes the value in the overlay.
+- Counterfactual and frontier runs leave a frozen source dataset unchanged, and
+  adding telemetry changes coverage context but never risk or scenario output.
+- Added, removed, risk, and path deltas are each covered, with root exclusion,
+  exact before/after counts, and canonical component/edge ordering.
+- The actual `CH009` run finds 33 uncertain dependencies, 6 structurally relevant,
+  4 outcome-changing, and 2 no-change. Promoting `L097` leaves 20 affected but
+  changes `S052`, `S058`, and `S059` from `Uncertain` to `Degraded`. Promoting
+  `L017` is a zero-difference scenario. These are simulated results.
 
 ## Differential check
 
@@ -129,6 +149,19 @@ production BFS. The test also asserts that the sample is non-vacuous (more than
 - The telemetry module gaps are invariant guards, empty/branch fallbacks, and
   Markdown empty-section paths; deterministic core paths are exercised by the
   synthetic tests and the real workbook run.
+- `uncertainty/frontier-analysis.ts` line 65 is the `CHANGES_AFFECTED_SET`
+  branch. A single Hard/Confirmed promotion cannot add a component: the original
+  uncertain edge is already traversable in the baseline. Contract overrides can
+  add components and are covered through the counterfactual delta path.
+- `uncertainty/impact-diff.ts` line 11 is an equal-string comparator branch that
+  unique component IDs cannot produce, and line 75 is a defensive pair guard
+  unreachable after the added/removed checks.
+- `uncertainty/schemas.ts` lines 71-72 are the no-issues branch; Zod always emits
+  at least one issue on failure. The re-export barrels
+  (`uncertainty/index.ts`, `sensitivity-analysis.ts`) contain no executable
+  statements.
+- `uncertainty/report-builder.ts` branch gaps are empty/optional Markdown
+  sections and fallback values, not untested delta logic.
 
 These are implementation guards and error paths, not untested business rules.
 
@@ -145,6 +178,11 @@ These are implementation guards and error paths, not untested business rules.
 - Telemetry reconciliation is sample-bounded: absence from the supplied
   telemetry does not prove that a declared dependency is unused or dead, and an
   observed-only pair is not a confirmed dependency.
+- Frontier and counterfactual results are hypothetical simulations over synthetic
+  records. They do not prove that resolving an uncertain dependency is possible,
+  safe, or sufficient to prevent an outage.
+- The frontier promotes only one edge at a time. It does not model correlated
+  assumptions, timing, traffic volume, or simultaneous changes.
 - The actual workbook contains 105 observed pairs but no observed-only pairs;
   the observed-only branch is covered by synthetic tests, not the participant
   dataset.

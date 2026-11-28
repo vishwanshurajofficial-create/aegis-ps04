@@ -1,8 +1,8 @@
 {
   "name": "aegis-ps04",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
-  "description": "AEGIS INTELLIGENCE 0.3A - deterministic change-impact, workbook ingestion, and telemetry reconciliation for PS-04 (Before It Breaks)",
+  "description": "AEGIS INTELLIGENCE 0.3B - deterministic change-impact, workbook ingestion, telemetry reconciliation, and counterfactual scenario analysis for PS-04 (Before It Breaks)",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -24,7 +24,9 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "practice": "node scripts/run-practice.mjs",
-    "reconcile:telemetry": "node scripts/run-telemetry-reconciliation.mjs"
+    "reconcile:telemetry": "node scripts/run-telemetry-reconciliation.mjs",
+    "uncertainty:frontier": "node scripts/run-uncertainty-frontier.mjs",
+    "counterfactual": "node scripts/run-counterfactual.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {
