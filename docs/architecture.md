@@ -11,6 +11,11 @@ XLSX file
   -> analyzeNormalized (3 descending risk passes)
   -> classify + reconstruct path + build result
   -> buildPracticeReport (deterministic totals, cycles, report JSON)
+
+Separate intelligence path (read-only over the same Dataset):
+  -> reconcileTelemetry (declared/observed directed pair reconciliation)
+  -> buildTelemetryReconciliationReport (deterministic JSON)
+  -> renderTelemetryMarkdown (evidence report)
 ```
 
 The public surface is deliberately small:
@@ -22,6 +27,9 @@ readParticipantWorkbook(path: string): Dataset
 createImpactEngine(dataset: Dataset): ImpactEngine
 engine.analyzeChange(changeId: string): ChangeImpactResult
 buildPracticeReport(dataset: Dataset, results: ChangeImpactResult[]): PracticeReport
+reconcileTelemetry(dataset: Dataset): TelemetryReconciliationReport
+createTelemetryExplorer(dataset: Dataset): TelemetryExplorer
+renderTelemetryMarkdown(report, dataset): string
 ```
 
 `createImpactEngine` fails fast on an unknown change and defends against a
@@ -48,6 +56,12 @@ forged dataset whose change references a missing component.
 | `src/engine/analyze-change.ts` | orchestration and public engine factory |
 | `src/workbook/read-workbook.ts` | strict XLSX -> `Dataset` adapter and participant row-count check |
 | `src/practice/practice-report.ts` | deterministic practice totals, unreachable changes, cycles, leaves |
+| `src/intelligence/telemetry/pair-index.ts` | nested directed pair indexes for declared and observed records |
+| `src/intelligence/telemetry/aggregate-observations.ts` | per-pair status, calls, latency, and timestamp aggregates |
+| `src/intelligence/telemetry/reconcile.ts` | exact-pair classification and evidence explorer |
+| `src/intelligence/telemetry/statistics.ts` | deterministic scope/summary, median, nearest-rank percentile |
+| `src/intelligence/telemetry/report-builder.ts` | invariant checks, JSON report, Markdown evidence report |
+| `src/intelligence/telemetry/index.ts` | public telemetry intelligence surface |
 
 ## Validation boundary
 
@@ -110,6 +124,15 @@ reached it and excludes the root from impacts. Reconstruction walks parent
 pointers, reverses them, and derives `hopCount` from the edge list rather than
 storing a redundant counter.
 
+## Telemetry reconciliation boundary
+
+The reconciliation subsystem indexes exact directed `(consumer_id, provider_id)`
+pairs in nested maps. It compares declared and observed pairs without changing
+the dependency array, the graph, or the official result path. A telemetry-only
+pair is reported as `OBSERVED_NOT_DECLARED` and remains outside the official
+graph. A declared pair without a matching observation is reported as
+`DECLARED_NOT_OBSERVED_IN_SAMPLE`, never as a dead dependency.
+
 ## Complexity
 
 Let `V` be components and `E` dependencies.
@@ -120,6 +143,11 @@ Let `V` be components and `E` dependencies.
 - Path reconstruction: `O(V)` per affected component, `O(V^2)` worst case for
   the full output, in addition to output size.
 - Memory: `O(V + E)` for graph, nodes, queue, and result.
+
+For telemetry reconciliation, with `D` dependency records, `T` observations, and
+`P` unique directed pairs: pair indexing and aggregation are `O(D + T)` apart
+from latency sorting, reconciliation is `O(D + T)`, report ordering is
+`O(P log P)`, and memory is `O(D + T + P)`.
 
 The risk scale is fixed at three levels. A generic widest-path priority queue
 would add code and tie-break complexity for no asymptotic gain here; the
@@ -134,7 +162,9 @@ state. Deterministic inputs come from:
 - BFS queue order;
 - explicit path tie-break (risk, hops, edge-ID sequence);
 - final impacts sorted by `componentId`;
-- fixed semantics literals and summary counts.
+- fixed semantics literals and summary counts;
+- telemetry pairs sorted by consumer, provider, and status;
+- declared edges and observation IDs sorted before aggregation.
 
 The test suite analyzes permuted component/dependency/change/rule arrays and
 asserts byte-identical JSON.

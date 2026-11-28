@@ -15,3 +15,4 @@ export * from "./engine/result-builder.js";
 export * from "./engine/analyze-change.js";
 export * from "./workbook/read-workbook.js";
 export * from "./practice/practice-report.js";
+export * from "./intelligence/telemetry/index.js";

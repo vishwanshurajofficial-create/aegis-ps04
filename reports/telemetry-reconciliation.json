@@ -1,0 +1,4688 @@
+{
+  "schemaVersion": "1.0",
+  "scope": {
+    "declaredDependencyCount": 107,
+    "declaredUniquePairCount": 107,
+    "telemetryObservationCount": 600,
+    "observedUniquePairCount": 105
+  },
+  "summary": {
+    "declaredAndObservedPairs": 105,
+    "declaredNotObservedInSamplePairs": 2,
+    "observedNotDeclaredPairs": 0,
+    "totalReconciledPairs": 107
+  },
+  "relationships": [
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS238",
+        "OBS271",
+        "OBS569"
+      ],
+      "totalReportedCalls": 1069,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 0,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 804,
+        "Retry": 0,
+        "Timeout": 265
+      },
+      "latencyMs": {
+        "min": 41,
+        "max": 351,
+        "mean": 221.33333333333334,
+        "median": 272,
+        "p95": 351
+      },
+      "firstObservedAt": "2026-08-05 11:46:00",
+      "lastObservedAt": "2026-10-24 13:58:00",
+      "consumerId": "S001",
+      "providerId": "S002",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L003",
+          "consumer_id": "S001",
+          "provider_id": "S002",
+          "contract_type": "Data",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS021",
+        "OBS395"
+      ],
+      "totalReportedCalls": 535,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 380,
+        "Retry": 155,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 341,
+        "max": 794,
+        "mean": 567.5,
+        "median": 567.5,
+        "p95": 794
+      },
+      "firstObservedAt": "2026-08-05 04:12:00",
+      "lastObservedAt": "2026-08-07 01:29:00",
+      "consumerId": "S001",
+      "providerId": "S006",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L002",
+          "consumer_id": "S001",
+          "provider_id": "S006",
+          "contract_type": "Data",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS012",
+        "OBS067",
+        "OBS232",
+        "OBS259",
+        "OBS269",
+        "OBS367",
+        "OBS426",
+        "OBS476",
+        "OBS557"
+      ],
+      "totalReportedCalls": 1641,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 4,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 100,
+        "Retry": 782,
+        "Timeout": 759
+      },
+      "latencyMs": {
+        "min": 18,
+        "max": 723,
+        "mean": 304.6666666666667,
+        "median": 213,
+        "p95": 723
+      },
+      "firstObservedAt": "2026-08-05 00:12:00",
+      "lastObservedAt": "2026-09-27 15:06:00",
+      "consumerId": "S001",
+      "providerId": "S010",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L001",
+          "consumer_id": "S001",
+          "provider_id": "S010",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS080",
+        "OBS275",
+        "OBS280",
+        "OBS318",
+        "OBS508",
+        "OBS566",
+        "OBS595"
+      ],
+      "totalReportedCalls": 2160,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 1425,
+        "Retry": 280,
+        "Timeout": 455
+      },
+      "latencyMs": {
+        "min": 30,
+        "max": 729,
+        "mean": 434.2857142857143,
+        "median": 507,
+        "p95": 729
+      },
+      "firstObservedAt": "2026-08-01 20:30:00",
+      "lastObservedAt": "2026-10-26 10:07:00",
+      "consumerId": "S002",
+      "providerId": "S004",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L005",
+          "consumer_id": "S002",
+          "provider_id": "S004",
+          "contract_type": "Auth",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS052",
+        "OBS297",
+        "OBS346",
+        "OBS374",
+        "OBS405",
+        "OBS493",
+        "OBS560"
+      ],
+      "totalReportedCalls": 1218,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 2,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 163,
+        "Retry": 250,
+        "Timeout": 805
+      },
+      "latencyMs": {
+        "min": 294,
+        "max": 726,
+        "mean": 520.7142857142857,
+        "median": 572,
+        "p95": 726
+      },
+      "firstObservedAt": "2026-08-23 02:58:00",
+      "lastObservedAt": "2026-10-24 19:44:00",
+      "consumerId": "S002",
+      "providerId": "S005",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L004",
+          "consumer_id": "S002",
+          "provider_id": "S005",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS079",
+        "OBS137",
+        "OBS145",
+        "OBS196",
+        "OBS323"
+      ],
+      "totalReportedCalls": 1369,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 303,
+        "Retry": 58,
+        "Timeout": 1008
+      },
+      "latencyMs": {
+        "min": 41,
+        "max": 639,
+        "mean": 413.6,
+        "median": 612,
+        "p95": 639
+      },
+      "firstObservedAt": "2026-08-20 20:00:00",
+      "lastObservedAt": "2026-10-29 21:05:00",
+      "consumerId": "S003",
+      "providerId": "S002",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L007",
+          "consumer_id": "S003",
+          "provider_id": "S002",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS062",
+        "OBS084",
+        "OBS108",
+        "OBS236",
+        "OBS262",
+        "OBS331"
+      ],
+      "totalReportedCalls": 1102,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 1,
+        "Retry": 495,
+        "Timeout": 606
+      },
+      "latencyMs": {
+        "min": 226,
+        "max": 719,
+        "mean": 447.6666666666667,
+        "median": 416.5,
+        "p95": 719
+      },
+      "firstObservedAt": "2026-08-21 07:55:00",
+      "lastObservedAt": "2026-10-21 19:11:00",
+      "consumerId": "S003",
+      "providerId": "S005",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L006",
+          "consumer_id": "S003",
+          "provider_id": "S005",
+          "contract_type": "Data",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS241",
+        "OBS322",
+        "OBS365",
+        "OBS481",
+        "OBS490",
+        "OBS539"
+      ],
+      "totalReportedCalls": 1176,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 188,
+        "Retry": 336,
+        "Timeout": 652
+      },
+      "latencyMs": {
+        "min": 25,
+        "max": 644,
+        "mean": 287,
+        "median": 237,
+        "p95": 644
+      },
+      "firstObservedAt": "2026-08-18 14:04:00",
+      "lastObservedAt": "2026-10-26 23:46:00",
+      "consumerId": "S007",
+      "providerId": "S004",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L009",
+          "consumer_id": "S007",
+          "provider_id": "S004",
+          "contract_type": "Auth",
+          "strength": "Soft",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 0,
+      "observationIds": [],
+      "totalReportedCalls": 0,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "firstObservedAt": null,
+      "lastObservedAt": null,
+      "consumerId": "S007",
+      "providerId": "S005",
+      "status": "DECLARED_NOT_OBSERVED_IN_SAMPLE",
+      "declaredEdges": [
+        {
+          "edge_id": "L010",
+          "consumer_id": "S007",
+          "provider_id": "S005",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS066",
+        "OBS165",
+        "OBS186",
+        "OBS218",
+        "OBS425",
+        "OBS448",
+        "OBS458"
+      ],
+      "totalReportedCalls": 1224,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 5,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 1,
+        "Retry": 858,
+        "Timeout": 365
+      },
+      "latencyMs": {
+        "min": 113,
+        "max": 706,
+        "mean": 369,
+        "median": 315,
+        "p95": 706
+      },
+      "firstObservedAt": "2026-08-08 15:39:00",
+      "lastObservedAt": "2026-10-28 18:30:00",
+      "consumerId": "S007",
+      "providerId": "S006",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L008",
+          "consumer_id": "S007",
+          "provider_id": "S006",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS141",
+        "OBS168",
+        "OBS366",
+        "OBS581",
+        "OBS584",
+        "OBS591"
+      ],
+      "totalReportedCalls": 2100,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 869,
+        "Retry": 407,
+        "Timeout": 824
+      },
+      "latencyMs": {
+        "min": 148,
+        "max": 714,
+        "mean": 482.5,
+        "median": 509.5,
+        "p95": 714
+      },
+      "firstObservedAt": "2026-08-06 17:47:00",
+      "lastObservedAt": "2026-10-25 11:30:00",
+      "consumerId": "S008",
+      "providerId": "S004",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L012",
+          "consumer_id": "S008",
+          "provider_id": "S004",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS049",
+        "OBS111",
+        "OBS129",
+        "OBS188",
+        "OBS391",
+        "OBS558"
+      ],
+      "totalReportedCalls": 1325,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 15,
+        "Retry": 926,
+        "Timeout": 384
+      },
+      "latencyMs": {
+        "min": 61,
+        "max": 718,
+        "mean": 401,
+        "median": 415,
+        "p95": 718
+      },
+      "firstObservedAt": "2026-08-03 02:32:00",
+      "lastObservedAt": "2026-10-23 07:30:00",
+      "consumerId": "S008",
+      "providerId": "S006",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L011",
+          "consumer_id": "S008",
+          "provider_id": "S006",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS018",
+        "OBS162",
+        "OBS174",
+        "OBS575"
+      ],
+      "totalReportedCalls": 1141,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 670,
+        "Retry": 471,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 63,
+        "max": 697,
+        "mean": 483.75,
+        "median": 587.5,
+        "p95": 697
+      },
+      "firstObservedAt": "2026-08-11 06:59:00",
+      "lastObservedAt": "2026-10-03 00:52:00",
+      "consumerId": "S009",
+      "providerId": "S004",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L014",
+          "consumer_id": "S009",
+          "provider_id": "S004",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS177",
+        "OBS415"
+      ],
+      "totalReportedCalls": 739,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 739
+      },
+      "latencyMs": {
+        "min": 388,
+        "max": 713,
+        "mean": 550.5,
+        "median": 550.5,
+        "p95": 713
+      },
+      "firstObservedAt": "2026-09-19 22:55:00",
+      "lastObservedAt": "2026-10-12 22:58:00",
+      "consumerId": "S009",
+      "providerId": "S006",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L013",
+          "consumer_id": "S009",
+          "provider_id": "S006",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS004",
+        "OBS308",
+        "OBS410",
+        "OBS499",
+        "OBS578"
+      ],
+      "totalReportedCalls": 1217,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 420,
+        "Retry": 410,
+        "Timeout": 387
+      },
+      "latencyMs": {
+        "min": 106,
+        "max": 785,
+        "mean": 430.4,
+        "median": 344,
+        "p95": 785
+      },
+      "firstObservedAt": "2026-08-06 01:57:00",
+      "lastObservedAt": "2026-09-08 16:09:00",
+      "consumerId": "S009",
+      "providerId": "S007",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L015",
+          "consumer_id": "S009",
+          "provider_id": "S007",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS064",
+        "OBS198",
+        "OBS427",
+        "OBS483",
+        "OBS527"
+      ],
+      "totalReportedCalls": 1393,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 447,
+        "Retry": 481,
+        "Timeout": 465
+      },
+      "latencyMs": {
+        "min": 251,
+        "max": 752,
+        "mean": 470.4,
+        "median": 464,
+        "p95": 752
+      },
+      "firstObservedAt": "2026-09-03 19:56:00",
+      "lastObservedAt": "2026-10-26 08:39:00",
+      "consumerId": "S011",
+      "providerId": "S007",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L018",
+          "consumer_id": "S011",
+          "provider_id": "S007",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS190",
+        "OBS235",
+        "OBS258",
+        "OBS388",
+        "OBS466",
+        "OBS471",
+        "OBS511",
+        "OBS546",
+        "OBS594"
+      ],
+      "totalReportedCalls": 2437,
+      "statusObservationCounts": {
+        "OK": 6,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 1808,
+        "Retry": 72,
+        "Timeout": 557
+      },
+      "latencyMs": {
+        "min": 5,
+        "max": 568,
+        "mean": 330.22222222222223,
+        "median": 322,
+        "p95": 568
+      },
+      "firstObservedAt": "2026-08-09 03:42:00",
+      "lastObservedAt": "2026-10-29 15:05:00",
+      "consumerId": "S011",
+      "providerId": "S016",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L016",
+          "consumer_id": "S011",
+          "provider_id": "S016",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS027",
+        "OBS044",
+        "OBS434",
+        "OBS496",
+        "OBS555",
+        "OBS572"
+      ],
+      "totalReportedCalls": 973,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 445,
+        "Retry": 410,
+        "Timeout": 118
+      },
+      "latencyMs": {
+        "min": 511,
+        "max": 789,
+        "mean": 683.8333333333334,
+        "median": 726,
+        "p95": 789
+      },
+      "firstObservedAt": "2026-08-09 00:07:00",
+      "lastObservedAt": "2026-10-06 05:37:00",
+      "consumerId": "S011",
+      "providerId": "S017",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L017",
+          "consumer_id": "S011",
+          "provider_id": "S017",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS042",
+        "OBS045",
+        "OBS081",
+        "OBS117",
+        "OBS125",
+        "OBS219",
+        "OBS237",
+        "OBS298",
+        "OBS439"
+      ],
+      "totalReportedCalls": 2067,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 4,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 500,
+        "Retry": 1102,
+        "Timeout": 465
+      },
+      "latencyMs": {
+        "min": 14,
+        "max": 621,
+        "mean": 317.8888888888889,
+        "median": 248,
+        "p95": 621
+      },
+      "firstObservedAt": "2026-08-02 12:23:00",
+      "lastObservedAt": "2026-10-28 14:49:00",
+      "consumerId": "S012",
+      "providerId": "S015",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L019",
+          "consumer_id": "S012",
+          "provider_id": "S015",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS206",
+        "OBS247",
+        "OBS274",
+        "OBS509"
+      ],
+      "totalReportedCalls": 1626,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 761,
+        "Retry": 373,
+        "Timeout": 492
+      },
+      "latencyMs": {
+        "min": 135,
+        "max": 671,
+        "mean": 382.75,
+        "median": 362.5,
+        "p95": 671
+      },
+      "firstObservedAt": "2026-08-10 07:38:00",
+      "lastObservedAt": "2026-09-24 03:21:00",
+      "consumerId": "S012",
+      "providerId": "S016",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L021",
+          "consumer_id": "S012",
+          "provider_id": "S016",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS103",
+        "OBS132",
+        "OBS245",
+        "OBS283",
+        "OBS444",
+        "OBS517"
+      ],
+      "totalReportedCalls": 759,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 196,
+        "Retry": 67,
+        "Timeout": 496
+      },
+      "latencyMs": {
+        "min": 60,
+        "max": 634,
+        "mean": 454.5,
+        "median": 502.5,
+        "p95": 634
+      },
+      "firstObservedAt": "2026-08-12 03:16:00",
+      "lastObservedAt": "2026-10-25 06:33:00",
+      "consumerId": "S012",
+      "providerId": "S017",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L020",
+          "consumer_id": "S012",
+          "provider_id": "S017",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS227",
+        "OBS451",
+        "OBS460"
+      ],
+      "totalReportedCalls": 91,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 17,
+        "Retry": 32,
+        "Timeout": 42
+      },
+      "latencyMs": {
+        "min": 115,
+        "max": 525,
+        "mean": 283,
+        "median": 209,
+        "p95": 525
+      },
+      "firstObservedAt": "2026-09-01 10:54:00",
+      "lastObservedAt": "2026-09-28 01:03:00",
+      "consumerId": "S012",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L022",
+          "consumer_id": "S012",
+          "provider_id": "S020",
+          "contract_type": "API",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS024",
+        "OBS065",
+        "OBS091",
+        "OBS154",
+        "OBS209",
+        "OBS284",
+        "OBS294",
+        "OBS350"
+      ],
+      "totalReportedCalls": 2633,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 5,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 595,
+        "Retry": 1554,
+        "Timeout": 484
+      },
+      "latencyMs": {
+        "min": 112,
+        "max": 645,
+        "mean": 379,
+        "median": 368.5,
+        "p95": 645
+      },
+      "firstObservedAt": "2026-08-06 07:31:00",
+      "lastObservedAt": "2026-10-22 13:06:00",
+      "consumerId": "S013",
+      "providerId": "S012",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L025",
+          "consumer_id": "S013",
+          "provider_id": "S012",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS029",
+        "OBS048",
+        "OBS183",
+        "OBS600"
+      ],
+      "totalReportedCalls": 901,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 539,
+        "Retry": 162,
+        "Timeout": 200
+      },
+      "latencyMs": {
+        "min": 228,
+        "max": 763,
+        "mean": 415.5,
+        "median": 335.5,
+        "p95": 763
+      },
+      "firstObservedAt": "2026-08-22 21:40:00",
+      "lastObservedAt": "2026-10-15 17:36:00",
+      "consumerId": "S013",
+      "providerId": "S014",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L024",
+          "consumer_id": "S013",
+          "provider_id": "S014",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS005",
+        "OBS260",
+        "OBS270",
+        "OBS316",
+        "OBS329",
+        "OBS332",
+        "OBS532"
+      ],
+      "totalReportedCalls": 1879,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 4,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 459,
+        "Retry": 1252,
+        "Timeout": 168
+      },
+      "latencyMs": {
+        "min": 116,
+        "max": 758,
+        "mean": 399.2857142857143,
+        "median": 413,
+        "p95": 758
+      },
+      "firstObservedAt": "2026-08-28 15:41:00",
+      "lastObservedAt": "2026-10-12 07:57:00",
+      "consumerId": "S013",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L023",
+          "consumer_id": "S013",
+          "provider_id": "S020",
+          "contract_type": "Data",
+          "strength": "Unknown",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 10,
+      "observationIds": [
+        "OBS008",
+        "OBS022",
+        "OBS059",
+        "OBS189",
+        "OBS251",
+        "OBS340",
+        "OBS344",
+        "OBS379",
+        "OBS518",
+        "OBS536"
+      ],
+      "totalReportedCalls": 2072,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 6
+      },
+      "reportedCallsByStatus": {
+        "OK": 459,
+        "Retry": 386,
+        "Timeout": 1227
+      },
+      "latencyMs": {
+        "min": 156,
+        "max": 763,
+        "mean": 485,
+        "median": 468,
+        "p95": 763
+      },
+      "firstObservedAt": "2026-08-05 20:36:00",
+      "lastObservedAt": "2026-10-24 17:56:00",
+      "consumerId": "S017",
+      "providerId": "S007",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L029",
+          "consumer_id": "S017",
+          "provider_id": "S007",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS118",
+        "OBS176",
+        "OBS315",
+        "OBS334",
+        "OBS396",
+        "OBS549"
+      ],
+      "totalReportedCalls": 1188,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 0,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 631,
+        "Retry": 0,
+        "Timeout": 557
+      },
+      "latencyMs": {
+        "min": 13,
+        "max": 696,
+        "mean": 405.8333333333333,
+        "median": 463,
+        "p95": 696
+      },
+      "firstObservedAt": "2026-08-11 05:50:00",
+      "lastObservedAt": "2026-10-25 02:25:00",
+      "consumerId": "S017",
+      "providerId": "S014",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L028",
+          "consumer_id": "S017",
+          "provider_id": "S014",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS002",
+        "OBS171",
+        "OBS256",
+        "OBS452",
+        "OBS500",
+        "OBS576"
+      ],
+      "totalReportedCalls": 1393,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 3,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 794,
+        "Retry": 599,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 32,
+        "max": 714,
+        "mean": 315.6666666666667,
+        "median": 186.5,
+        "p95": 714
+      },
+      "firstObservedAt": "2026-08-08 15:06:00",
+      "lastObservedAt": "2026-10-28 11:14:00",
+      "consumerId": "S017",
+      "providerId": "S016",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L026",
+          "consumer_id": "S017",
+          "provider_id": "S016",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS038",
+        "OBS157",
+        "OBS217",
+        "OBS250",
+        "OBS301"
+      ],
+      "totalReportedCalls": 875,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 3,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 422,
+        "Retry": 429,
+        "Timeout": 24
+      },
+      "latencyMs": {
+        "min": 125,
+        "max": 738,
+        "mean": 456.4,
+        "median": 560,
+        "p95": 738
+      },
+      "firstObservedAt": "2026-08-24 13:46:00",
+      "lastObservedAt": "2026-10-18 00:38:00",
+      "consumerId": "S017",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L027",
+          "consumer_id": "S017",
+          "provider_id": "S020",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS094",
+        "OBS110",
+        "OBS164",
+        "OBS261",
+        "OBS375",
+        "OBS568"
+      ],
+      "totalReportedCalls": 1236,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 744,
+        "Retry": 56,
+        "Timeout": 436
+      },
+      "latencyMs": {
+        "min": 9,
+        "max": 733,
+        "mean": 313.3333333333333,
+        "median": 164,
+        "p95": 733
+      },
+      "firstObservedAt": "2026-08-13 21:47:00",
+      "lastObservedAt": "2026-09-10 22:04:00",
+      "consumerId": "S018",
+      "providerId": "S017",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L030",
+          "consumer_id": "S018",
+          "provider_id": "S017",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS026",
+        "OBS433",
+        "OBS455"
+      ],
+      "totalReportedCalls": 939,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 0,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 329,
+        "Retry": 0,
+        "Timeout": 610
+      },
+      "latencyMs": {
+        "min": 206,
+        "max": 651,
+        "mean": 482,
+        "median": 589,
+        "p95": 651
+      },
+      "firstObservedAt": "2026-08-07 00:27:00",
+      "lastObservedAt": "2026-10-22 13:52:00",
+      "consumerId": "S018",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L031",
+          "consumer_id": "S018",
+          "provider_id": "S020",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 1,
+      "observationIds": [
+        "OBS114"
+      ],
+      "totalReportedCalls": 89,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 1,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 89,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 281,
+        "max": 281,
+        "mean": 281,
+        "median": 281,
+        "p95": 281
+      },
+      "firstObservedAt": "2026-09-02 09:01:00",
+      "lastObservedAt": "2026-09-02 09:01:00",
+      "consumerId": "S019",
+      "providerId": "S016",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L032",
+          "consumer_id": "S019",
+          "provider_id": "S016",
+          "contract_type": "Data",
+          "strength": "Unknown",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS047",
+        "OBS109",
+        "OBS453",
+        "OBS512"
+      ],
+      "totalReportedCalls": 1162,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 332,
+        "Retry": 480,
+        "Timeout": 350
+      },
+      "latencyMs": {
+        "min": 56,
+        "max": 610,
+        "mean": 257.5,
+        "median": 182,
+        "p95": 610
+      },
+      "firstObservedAt": "2026-08-21 09:03:00",
+      "lastObservedAt": "2026-10-02 20:34:00",
+      "consumerId": "S019",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L033",
+          "consumer_id": "S019",
+          "provider_id": "S020",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS035",
+        "OBS073",
+        "OBS088",
+        "OBS273",
+        "OBS342",
+        "OBS368"
+      ],
+      "totalReportedCalls": 1045,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 0,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 564,
+        "Retry": 0,
+        "Timeout": 481
+      },
+      "latencyMs": {
+        "min": 100,
+        "max": 623,
+        "mean": 330.3333333333333,
+        "median": 338.5,
+        "p95": 623
+      },
+      "firstObservedAt": "2026-09-09 04:07:00",
+      "lastObservedAt": "2026-10-24 06:27:00",
+      "consumerId": "S019",
+      "providerId": "S030",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L034",
+          "consumer_id": "S019",
+          "provider_id": "S030",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS025",
+        "OBS279",
+        "OBS292",
+        "OBS465",
+        "OBS514",
+        "OBS548",
+        "OBS564"
+      ],
+      "totalReportedCalls": 2221,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 4,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 603,
+        "Retry": 1131,
+        "Timeout": 487
+      },
+      "latencyMs": {
+        "min": 86,
+        "max": 795,
+        "mean": 380.7142857142857,
+        "median": 269,
+        "p95": 795
+      },
+      "firstObservedAt": "2026-08-27 04:49:00",
+      "lastObservedAt": "2026-10-19 22:23:00",
+      "consumerId": "S021",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L037",
+          "consumer_id": "S021",
+          "provider_id": "S020",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS006",
+        "OBS135",
+        "OBS377"
+      ],
+      "totalReportedCalls": 272,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 131,
+        "Timeout": 141
+      },
+      "latencyMs": {
+        "min": 443,
+        "max": 745,
+        "mean": 550.6666666666666,
+        "median": 464,
+        "p95": 745
+      },
+      "firstObservedAt": "2026-08-27 14:31:00",
+      "lastObservedAt": "2026-09-13 12:25:00",
+      "consumerId": "S021",
+      "providerId": "S022",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L035",
+          "consumer_id": "S021",
+          "provider_id": "S022",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 13,
+      "observationIds": [
+        "OBS020",
+        "OBS090",
+        "OBS124",
+        "OBS208",
+        "OBS281",
+        "OBS295",
+        "OBS400",
+        "OBS442",
+        "OBS475",
+        "OBS491",
+        "OBS553",
+        "OBS556",
+        "OBS587"
+      ],
+      "totalReportedCalls": 3750,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 6,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 646,
+        "Retry": 1527,
+        "Timeout": 1577
+      },
+      "latencyMs": {
+        "min": 47,
+        "max": 711,
+        "mean": 356.0769230769231,
+        "median": 268,
+        "p95": 711
+      },
+      "firstObservedAt": "2026-08-04 19:18:00",
+      "lastObservedAt": "2026-10-17 15:31:00",
+      "consumerId": "S021",
+      "providerId": "S030",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L036",
+          "consumer_id": "S021",
+          "provider_id": "S030",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS240",
+        "OBS341",
+        "OBS393",
+        "OBS570"
+      ],
+      "totalReportedCalls": 1061,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 0,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 260,
+        "Retry": 0,
+        "Timeout": 801
+      },
+      "latencyMs": {
+        "min": 373,
+        "max": 651,
+        "mean": 473,
+        "median": 434,
+        "p95": 651
+      },
+      "firstObservedAt": "2026-08-12 11:02:00",
+      "lastObservedAt": "2026-10-13 09:03:00",
+      "consumerId": "S022",
+      "providerId": "S024",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L040",
+          "consumer_id": "S022",
+          "provider_id": "S024",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS085",
+        "OBS170",
+        "OBS193",
+        "OBS411",
+        "OBS468"
+      ],
+      "totalReportedCalls": 1218,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 0,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 795,
+        "Retry": 0,
+        "Timeout": 423
+      },
+      "latencyMs": {
+        "min": 14,
+        "max": 407,
+        "mean": 230.6,
+        "median": 196,
+        "p95": 407
+      },
+      "firstObservedAt": "2026-08-09 12:01:00",
+      "lastObservedAt": "2026-10-23 23:54:00",
+      "consumerId": "S022",
+      "providerId": "S025",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L039",
+          "consumer_id": "S022",
+          "provider_id": "S025",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS063",
+        "OBS092",
+        "OBS161",
+        "OBS197",
+        "OBS257",
+        "OBS418",
+        "OBS423",
+        "OBS477"
+      ],
+      "totalReportedCalls": 2729,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 4,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 733,
+        "Retry": 1245,
+        "Timeout": 751
+      },
+      "latencyMs": {
+        "min": 262,
+        "max": 793,
+        "mean": 551.625,
+        "median": 626,
+        "p95": 793
+      },
+      "firstObservedAt": "2026-08-25 22:45:00",
+      "lastObservedAt": "2026-10-27 12:42:00",
+      "consumerId": "S022",
+      "providerId": "S026",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L038",
+          "consumer_id": "S022",
+          "provider_id": "S026",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS325",
+        "OBS385",
+        "OBS403",
+        "OBS429",
+        "OBS454",
+        "OBS480",
+        "OBS565"
+      ],
+      "totalReportedCalls": 1670,
+      "statusObservationCounts": {
+        "OK": 6,
+        "Retry": 1,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 1300,
+        "Retry": 370,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 345,
+        "max": 708,
+        "mean": 554.7142857142857,
+        "median": 635,
+        "p95": 708
+      },
+      "firstObservedAt": "2026-09-11 07:43:00",
+      "lastObservedAt": "2026-10-26 03:23:00",
+      "consumerId": "S023",
+      "providerId": "S025",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L042",
+          "consumer_id": "S023",
+          "provider_id": "S025",
+          "contract_type": "Data",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 1,
+      "observationIds": [
+        "OBS143"
+      ],
+      "totalReportedCalls": 224,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 224,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 297,
+        "max": 297,
+        "mean": 297,
+        "median": 297,
+        "p95": 297
+      },
+      "firstObservedAt": "2026-08-30 06:14:00",
+      "lastObservedAt": "2026-08-30 06:14:00",
+      "consumerId": "S023",
+      "providerId": "S026",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L041",
+          "consumer_id": "S023",
+          "provider_id": "S026",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS087",
+        "OBS136",
+        "OBS394",
+        "OBS449",
+        "OBS457",
+        "OBS494"
+      ],
+      "totalReportedCalls": 1221,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 2,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 472,
+        "Timeout": 749
+      },
+      "latencyMs": {
+        "min": 39,
+        "max": 549,
+        "mean": 215.16666666666666,
+        "median": 163,
+        "p95": 549
+      },
+      "firstObservedAt": "2026-08-15 10:08:00",
+      "lastObservedAt": "2026-10-18 15:27:00",
+      "consumerId": "S027",
+      "providerId": "S017",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L046",
+          "consumer_id": "S027",
+          "provider_id": "S017",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS097",
+        "OBS153",
+        "OBS349",
+        "OBS519"
+      ],
+      "totalReportedCalls": 1105,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 354,
+        "Retry": 337,
+        "Timeout": 414
+      },
+      "latencyMs": {
+        "min": 140,
+        "max": 740,
+        "mean": 327.75,
+        "median": 215.5,
+        "p95": 740
+      },
+      "firstObservedAt": "2026-08-12 00:41:00",
+      "lastObservedAt": "2026-10-21 16:37:00",
+      "consumerId": "S027",
+      "providerId": "S022",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L044",
+          "consumer_id": "S027",
+          "provider_id": "S022",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS464",
+        "OBS469",
+        "OBS484",
+        "OBS501",
+        "OBS502",
+        "OBS525",
+        "OBS559"
+      ],
+      "totalReportedCalls": 1346,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 370,
+        "Retry": 304,
+        "Timeout": 672
+      },
+      "latencyMs": {
+        "min": 16,
+        "max": 776,
+        "mean": 455.2857142857143,
+        "median": 490,
+        "p95": 776
+      },
+      "firstObservedAt": "2026-08-24 19:10:00",
+      "lastObservedAt": "2026-10-18 19:24:00",
+      "consumerId": "S027",
+      "providerId": "S024",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L045",
+          "consumer_id": "S027",
+          "provider_id": "S024",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 10,
+      "observationIds": [
+        "OBS039",
+        "OBS099",
+        "OBS159",
+        "OBS211",
+        "OBS268",
+        "OBS311",
+        "OBS319",
+        "OBS328",
+        "OBS545",
+        "OBS593"
+      ],
+      "totalReportedCalls": 2310,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 6,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 1237,
+        "Timeout": 1073
+      },
+      "latencyMs": {
+        "min": 192,
+        "max": 761,
+        "mean": 429.7,
+        "median": 438.5,
+        "p95": 761
+      },
+      "firstObservedAt": "2026-08-10 11:38:00",
+      "lastObservedAt": "2026-10-24 21:08:00",
+      "consumerId": "S027",
+      "providerId": "S026",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L043",
+          "consumer_id": "S027",
+          "provider_id": "S026",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS054",
+        "OBS060",
+        "OBS069",
+        "OBS071",
+        "OBS314",
+        "OBS335",
+        "OBS360",
+        "OBS414"
+      ],
+      "totalReportedCalls": 2873,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 2,
+        "Timeout": 6
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 634,
+        "Timeout": 2239
+      },
+      "latencyMs": {
+        "min": 227,
+        "max": 709,
+        "mean": 486,
+        "median": 493.5,
+        "p95": 709
+      },
+      "firstObservedAt": "2026-08-21 12:48:00",
+      "lastObservedAt": "2026-10-29 00:55:00",
+      "consumerId": "S028",
+      "providerId": "S022",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L047",
+          "consumer_id": "S028",
+          "provider_id": "S022",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS150",
+        "OBS580"
+      ],
+      "totalReportedCalls": 298,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 0,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 96,
+        "Retry": 0,
+        "Timeout": 202
+      },
+      "latencyMs": {
+        "min": 528,
+        "max": 558,
+        "mean": 543,
+        "median": 543,
+        "p95": 558
+      },
+      "firstObservedAt": "2026-08-31 01:43:00",
+      "lastObservedAt": "2026-09-05 20:26:00",
+      "consumerId": "S028",
+      "providerId": "S025",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L048",
+          "consumer_id": "S028",
+          "provider_id": "S025",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS077",
+        "OBS095",
+        "OBS107",
+        "OBS147",
+        "OBS485",
+        "OBS596"
+      ],
+      "totalReportedCalls": 1239,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 607,
+        "Retry": 354,
+        "Timeout": 278
+      },
+      "latencyMs": {
+        "min": 14,
+        "max": 713,
+        "mean": 368.1666666666667,
+        "median": 417.5,
+        "p95": 713
+      },
+      "firstObservedAt": "2026-08-06 19:02:00",
+      "lastObservedAt": "2026-10-21 20:43:00",
+      "consumerId": "S029",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L052",
+          "consumer_id": "S029",
+          "provider_id": "S020",
+          "contract_type": "API",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS371",
+        "OBS535"
+      ],
+      "totalReportedCalls": 573,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 573,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 27,
+        "max": 499,
+        "mean": 263,
+        "median": 263,
+        "p95": 499
+      },
+      "firstObservedAt": "2026-08-22 09:53:00",
+      "lastObservedAt": "2026-09-16 08:18:00",
+      "consumerId": "S029",
+      "providerId": "S022",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L050",
+          "consumer_id": "S029",
+          "provider_id": "S022",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS007",
+        "OBS032",
+        "OBS223",
+        "OBS355",
+        "OBS503",
+        "OBS582"
+      ],
+      "totalReportedCalls": 1271,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 473,
+        "Retry": 614,
+        "Timeout": 184
+      },
+      "latencyMs": {
+        "min": 40,
+        "max": 762,
+        "mean": 328.5,
+        "median": 215,
+        "p95": 762
+      },
+      "firstObservedAt": "2026-08-14 05:08:00",
+      "lastObservedAt": "2026-10-20 23:07:00",
+      "consumerId": "S029",
+      "providerId": "S025",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L049",
+          "consumer_id": "S029",
+          "provider_id": "S025",
+          "contract_type": "Auth",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS055",
+        "OBS167",
+        "OBS359",
+        "OBS492"
+      ],
+      "totalReportedCalls": 929,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 391,
+        "Retry": 61,
+        "Timeout": 477
+      },
+      "latencyMs": {
+        "min": 344,
+        "max": 693,
+        "mean": 568.25,
+        "median": 618,
+        "p95": 693
+      },
+      "firstObservedAt": "2026-08-10 10:09:00",
+      "lastObservedAt": "2026-10-03 15:05:00",
+      "consumerId": "S029",
+      "providerId": "S030",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L051",
+          "consumer_id": "S029",
+          "provider_id": "S030",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS302",
+        "OBS337",
+        "OBS369",
+        "OBS459",
+        "OBS507"
+      ],
+      "totalReportedCalls": 1588,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 560,
+        "Retry": 76,
+        "Timeout": 952
+      },
+      "latencyMs": {
+        "min": 3,
+        "max": 730,
+        "mean": 420.8,
+        "median": 601,
+        "p95": 730
+      },
+      "firstObservedAt": "2026-09-02 15:54:00",
+      "lastObservedAt": "2026-10-10 19:40:00",
+      "consumerId": "S031",
+      "providerId": "S027",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L055",
+          "consumer_id": "S031",
+          "provider_id": "S027",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS074",
+        "OBS126",
+        "OBS194",
+        "OBS254",
+        "OBS285",
+        "OBS421",
+        "OBS473",
+        "OBS538",
+        "OBS590"
+      ],
+      "totalReportedCalls": 1977,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 844,
+        "Retry": 638,
+        "Timeout": 495
+      },
+      "latencyMs": {
+        "min": 48,
+        "max": 773,
+        "mean": 398.77777777777777,
+        "median": 309,
+        "p95": 773
+      },
+      "firstObservedAt": "2026-08-17 04:59:00",
+      "lastObservedAt": "2026-10-28 09:43:00",
+      "consumerId": "S031",
+      "providerId": "S035",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L053",
+          "consumer_id": "S031",
+          "provider_id": "S035",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS263",
+        "OBS286",
+        "OBS339",
+        "OBS422"
+      ],
+      "totalReportedCalls": 1214,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 0,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 41,
+        "Retry": 0,
+        "Timeout": 1173
+      },
+      "latencyMs": {
+        "min": 1,
+        "max": 592,
+        "mean": 331.25,
+        "median": 366,
+        "p95": 592
+      },
+      "firstObservedAt": "2026-08-20 04:02:00",
+      "lastObservedAt": "2026-10-28 12:19:00",
+      "consumerId": "S031",
+      "providerId": "S040",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L054",
+          "consumer_id": "S031",
+          "provider_id": "S040",
+          "contract_type": "Event",
+          "strength": "Unknown",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS115",
+        "OBS160",
+        "OBS252",
+        "OBS353",
+        "OBS445",
+        "OBS563"
+      ],
+      "totalReportedCalls": 1826,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 3,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 942,
+        "Retry": 884,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 2,
+        "max": 739,
+        "mean": 242.83333333333334,
+        "median": 95.5,
+        "p95": 739
+      },
+      "firstObservedAt": "2026-08-18 14:24:00",
+      "lastObservedAt": "2026-10-01 02:55:00",
+      "consumerId": "S032",
+      "providerId": "S030",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L059",
+          "consumer_id": "S032",
+          "provider_id": "S030",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS096",
+        "OBS139"
+      ],
+      "totalReportedCalls": 553,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 250,
+        "Timeout": 303
+      },
+      "latencyMs": {
+        "min": 214,
+        "max": 466,
+        "mean": 340,
+        "median": 340,
+        "p95": 466
+      },
+      "firstObservedAt": "2026-08-18 22:54:00",
+      "lastObservedAt": "2026-10-05 00:12:00",
+      "consumerId": "S032",
+      "providerId": "S034",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L058",
+          "consumer_id": "S032",
+          "provider_id": "S034",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS028",
+        "OBS031",
+        "OBS216",
+        "OBS296",
+        "OBS303",
+        "OBS382",
+        "OBS438",
+        "OBS547",
+        "OBS586"
+      ],
+      "totalReportedCalls": 3193,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 4,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 796,
+        "Retry": 1365,
+        "Timeout": 1032
+      },
+      "latencyMs": {
+        "min": 297,
+        "max": 573,
+        "mean": 393.44444444444446,
+        "median": 370,
+        "p95": 573
+      },
+      "firstObservedAt": "2026-08-06 17:46:00",
+      "lastObservedAt": "2026-10-26 22:49:00",
+      "consumerId": "S032",
+      "providerId": "S035",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L057",
+          "consumer_id": "S032",
+          "provider_id": "S035",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS003",
+        "OBS119"
+      ],
+      "totalReportedCalls": 484,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 484
+      },
+      "latencyMs": {
+        "min": 502,
+        "max": 506,
+        "mean": 504,
+        "median": 504,
+        "p95": 506
+      },
+      "firstObservedAt": "2026-10-07 15:22:00",
+      "lastObservedAt": "2026-10-22 17:40:00",
+      "consumerId": "S032",
+      "providerId": "S037",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L056",
+          "consumer_id": "S032",
+          "provider_id": "S037",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS036",
+        "OBS041",
+        "OBS347",
+        "OBS420",
+        "OBS461",
+        "OBS516"
+      ],
+      "totalReportedCalls": 1648,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 449,
+        "Retry": 974,
+        "Timeout": 225
+      },
+      "latencyMs": {
+        "min": 213,
+        "max": 731,
+        "mean": 488.5,
+        "median": 505.5,
+        "p95": 731
+      },
+      "firstObservedAt": "2026-08-06 15:10:00",
+      "lastObservedAt": "2026-10-28 21:09:00",
+      "consumerId": "S033",
+      "providerId": "S035",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L061",
+          "consumer_id": "S033",
+          "provider_id": "S035",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS127",
+        "OBS179",
+        "OBS225",
+        "OBS343",
+        "OBS351",
+        "OBS386",
+        "OBS537"
+      ],
+      "totalReportedCalls": 1352,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 423,
+        "Retry": 788,
+        "Timeout": 141
+      },
+      "latencyMs": {
+        "min": 117,
+        "max": 719,
+        "mean": 375.14285714285717,
+        "median": 333,
+        "p95": 719
+      },
+      "firstObservedAt": "2026-08-03 20:09:00",
+      "lastObservedAt": "2026-10-05 16:15:00",
+      "consumerId": "S033",
+      "providerId": "S036",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L060",
+          "consumer_id": "S033",
+          "provider_id": "S036",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS106",
+        "OBS253",
+        "OBS272",
+        "OBS330",
+        "OBS358",
+        "OBS380",
+        "OBS383",
+        "OBS462",
+        "OBS599"
+      ],
+      "totalReportedCalls": 2486,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 2,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 1036,
+        "Retry": 700,
+        "Timeout": 750
+      },
+      "latencyMs": {
+        "min": 56,
+        "max": 761,
+        "mean": 434.44444444444446,
+        "median": 506,
+        "p95": 761
+      },
+      "firstObservedAt": "2026-08-31 20:14:00",
+      "lastObservedAt": "2026-10-24 13:24:00",
+      "consumerId": "S037",
+      "providerId": "S020",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L065",
+          "consumer_id": "S037",
+          "provider_id": "S020",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS121",
+        "OBS146",
+        "OBS173",
+        "OBS229",
+        "OBS282",
+        "OBS310",
+        "OBS363",
+        "OBS412",
+        "OBS513"
+      ],
+      "totalReportedCalls": 1727,
+      "statusObservationCounts": {
+        "OK": 5,
+        "Retry": 1,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 1002,
+        "Retry": 35,
+        "Timeout": 690
+      },
+      "latencyMs": {
+        "min": 75,
+        "max": 752,
+        "mean": 458.8888888888889,
+        "median": 502,
+        "p95": 752
+      },
+      "firstObservedAt": "2026-08-24 16:53:00",
+      "lastObservedAt": "2026-10-16 12:49:00",
+      "consumerId": "S037",
+      "providerId": "S032",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L062",
+          "consumer_id": "S037",
+          "provider_id": "S032",
+          "contract_type": "Auth",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS050",
+        "OBS293",
+        "OBS392",
+        "OBS401",
+        "OBS526"
+      ],
+      "totalReportedCalls": 1646,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 0,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 499,
+        "Retry": 0,
+        "Timeout": 1147
+      },
+      "latencyMs": {
+        "min": 222,
+        "max": 798,
+        "mean": 593.6,
+        "median": 699,
+        "p95": 798
+      },
+      "firstObservedAt": "2026-08-01 12:11:00",
+      "lastObservedAt": "2026-10-17 06:51:00",
+      "consumerId": "S037",
+      "providerId": "S035",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L063",
+          "consumer_id": "S037",
+          "provider_id": "S035",
+          "contract_type": "Auth",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS180",
+        "OBS361",
+        "OBS585"
+      ],
+      "totalReportedCalls": 675,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 23,
+        "Retry": 358,
+        "Timeout": 294
+      },
+      "latencyMs": {
+        "min": 488,
+        "max": 798,
+        "mean": 680,
+        "median": 754,
+        "p95": 798
+      },
+      "firstObservedAt": "2026-08-11 19:51:00",
+      "lastObservedAt": "2026-09-27 07:13:00",
+      "consumerId": "S037",
+      "providerId": "S040",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L064",
+          "consumer_id": "S037",
+          "provider_id": "S040",
+          "contract_type": "Event",
+          "strength": "Unknown",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS144",
+        "OBS228",
+        "OBS242",
+        "OBS266",
+        "OBS488",
+        "OBS506",
+        "OBS522",
+        "OBS551",
+        "OBS573"
+      ],
+      "totalReportedCalls": 2236,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 4,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 763,
+        "Retry": 1079,
+        "Timeout": 394
+      },
+      "latencyMs": {
+        "min": 51,
+        "max": 786,
+        "mean": 500.44444444444446,
+        "median": 511,
+        "p95": 786
+      },
+      "firstObservedAt": "2026-08-12 11:03:00",
+      "lastObservedAt": "2026-10-19 09:54:00",
+      "consumerId": "S038",
+      "providerId": "S032",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L068",
+          "consumer_id": "S038",
+          "provider_id": "S032",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS267",
+        "OBS288",
+        "OBS398",
+        "OBS495"
+      ],
+      "totalReportedCalls": 859,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 3,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 295,
+        "Retry": 564,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 216,
+        "max": 604,
+        "mean": 430.75,
+        "median": 451.5,
+        "p95": 604
+      },
+      "firstObservedAt": "2026-08-20 13:33:00",
+      "lastObservedAt": "2026-10-28 08:38:00",
+      "consumerId": "S038",
+      "providerId": "S034",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L066",
+          "consumer_id": "S038",
+          "provider_id": "S034",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS419",
+        "OBS497",
+        "OBS510"
+      ],
+      "totalReportedCalls": 806,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 422,
+        "Timeout": 384
+      },
+      "latencyMs": {
+        "min": 637,
+        "max": 680,
+        "mean": 664.3333333333334,
+        "median": 676,
+        "p95": 680
+      },
+      "firstObservedAt": "2026-08-11 20:01:00",
+      "lastObservedAt": "2026-10-07 19:10:00",
+      "consumerId": "S038",
+      "providerId": "S037",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L067",
+          "consumer_id": "S038",
+          "provider_id": "S037",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS033",
+        "OBS123",
+        "OBS408",
+        "OBS441"
+      ],
+      "totalReportedCalls": 1005,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 586,
+        "Retry": 419,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 110,
+        "max": 766,
+        "mean": 392.5,
+        "median": 347,
+        "p95": 766
+      },
+      "firstObservedAt": "2026-09-09 06:34:00",
+      "lastObservedAt": "2026-10-30 01:57:00",
+      "consumerId": "S039",
+      "providerId": "S027",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L071",
+          "consumer_id": "S039",
+          "provider_id": "S027",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 11,
+      "observationIds": [
+        "OBS089",
+        "OBS093",
+        "OBS100",
+        "OBS248",
+        "OBS299",
+        "OBS356",
+        "OBS357",
+        "OBS472",
+        "OBS486",
+        "OBS554",
+        "OBS589"
+      ],
+      "totalReportedCalls": 2759,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 5,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 1212,
+        "Retry": 1306,
+        "Timeout": 241
+      },
+      "latencyMs": {
+        "min": 6,
+        "max": 547,
+        "mean": 256.72727272727275,
+        "median": 214,
+        "p95": 547
+      },
+      "firstObservedAt": "2026-08-02 19:21:00",
+      "lastObservedAt": "2026-10-25 03:54:00",
+      "consumerId": "S039",
+      "providerId": "S034",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L070",
+          "consumer_id": "S039",
+          "provider_id": "S034",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS078",
+        "OBS200",
+        "OBS201",
+        "OBS249",
+        "OBS276",
+        "OBS489",
+        "OBS521"
+      ],
+      "totalReportedCalls": 2134,
+      "statusObservationCounts": {
+        "OK": 4,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 1304,
+        "Retry": 315,
+        "Timeout": 515
+      },
+      "latencyMs": {
+        "min": 27,
+        "max": 740,
+        "mean": 401.7142857142857,
+        "median": 362,
+        "p95": 740
+      },
+      "firstObservedAt": "2026-08-15 03:49:00",
+      "lastObservedAt": "2026-10-08 21:14:00",
+      "consumerId": "S039",
+      "providerId": "S040",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L069",
+          "consumer_id": "S039",
+          "provider_id": "S040",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS070",
+        "OBS086",
+        "OBS205",
+        "OBS505"
+      ],
+      "totalReportedCalls": 851,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 287,
+        "Retry": 404,
+        "Timeout": 160
+      },
+      "latencyMs": {
+        "min": 220,
+        "max": 767,
+        "mean": 522,
+        "median": 550.5,
+        "p95": 767
+      },
+      "firstObservedAt": "2026-08-07 13:29:00",
+      "lastObservedAt": "2026-10-21 18:50:00",
+      "consumerId": "S041",
+      "providerId": "S012",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L075",
+          "consumer_id": "S041",
+          "provider_id": "S012",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS105",
+        "OBS264",
+        "OBS430"
+      ],
+      "totalReportedCalls": 587,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 375,
+        "Timeout": 212
+      },
+      "latencyMs": {
+        "min": 304,
+        "max": 794,
+        "mean": 523.3333333333334,
+        "median": 472,
+        "p95": 794
+      },
+      "firstObservedAt": "2026-09-30 19:52:00",
+      "lastObservedAt": "2026-10-23 16:24:00",
+      "consumerId": "S041",
+      "providerId": "S042",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L073",
+          "consumer_id": "S041",
+          "provider_id": "S042",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 10,
+      "observationIds": [
+        "OBS140",
+        "OBS142",
+        "OBS158",
+        "OBS172",
+        "OBS192",
+        "OBS317",
+        "OBS352",
+        "OBS456",
+        "OBS530",
+        "OBS533"
+      ],
+      "totalReportedCalls": 2659,
+      "statusObservationCounts": {
+        "OK": 7,
+        "Retry": 3,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 1740,
+        "Retry": 919,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 206,
+        "max": 691,
+        "mean": 403,
+        "median": 326,
+        "p95": 691
+      },
+      "firstObservedAt": "2026-08-16 15:30:00",
+      "lastObservedAt": "2026-10-28 14:22:00",
+      "consumerId": "S041",
+      "providerId": "S044",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L072",
+          "consumer_id": "S041",
+          "provider_id": "S044",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS056",
+        "OBS116",
+        "OBS195",
+        "OBS290",
+        "OBS432",
+        "OBS447",
+        "OBS523"
+      ],
+      "totalReportedCalls": 1630,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 2,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 104,
+        "Retry": 355,
+        "Timeout": 1171
+      },
+      "latencyMs": {
+        "min": 215,
+        "max": 786,
+        "mean": 528,
+        "median": 585,
+        "p95": 786
+      },
+      "firstObservedAt": "2026-08-26 18:18:00",
+      "lastObservedAt": "2026-10-24 00:50:00",
+      "consumerId": "S041",
+      "providerId": "S046",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L074",
+          "consumer_id": "S041",
+          "provider_id": "S046",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS289",
+        "OBS312",
+        "OBS313"
+      ],
+      "totalReportedCalls": 1092,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 828,
+        "Timeout": 264
+      },
+      "latencyMs": {
+        "min": 572,
+        "max": 773,
+        "mean": 641,
+        "median": 578,
+        "p95": 773
+      },
+      "firstObservedAt": "2026-09-20 13:34:00",
+      "lastObservedAt": "2026-10-10 14:05:00",
+      "consumerId": "S042",
+      "providerId": "S012",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L079",
+          "consumer_id": "S042",
+          "provider_id": "S012",
+          "contract_type": "API",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS051",
+        "OBS104",
+        "OBS230",
+        "OBS376",
+        "OBS378",
+        "OBS479",
+        "OBS574"
+      ],
+      "totalReportedCalls": 1551,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 738,
+        "Retry": 21,
+        "Timeout": 792
+      },
+      "latencyMs": {
+        "min": 137,
+        "max": 758,
+        "mean": 471.42857142857144,
+        "median": 507,
+        "p95": 758
+      },
+      "firstObservedAt": "2026-08-03 03:11:00",
+      "lastObservedAt": "2026-10-22 00:25:00",
+      "consumerId": "S042",
+      "providerId": "S046",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L078",
+          "consumer_id": "S042",
+          "provider_id": "S046",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS166",
+        "OBS215",
+        "OBS222",
+        "OBS233",
+        "OBS404"
+      ],
+      "totalReportedCalls": 1005,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 22,
+        "Retry": 10,
+        "Timeout": 973
+      },
+      "latencyMs": {
+        "min": 159,
+        "max": 796,
+        "mean": 484.8,
+        "median": 556,
+        "p95": 796
+      },
+      "firstObservedAt": "2026-08-01 13:59:00",
+      "lastObservedAt": "2026-10-02 12:42:00",
+      "consumerId": "S042",
+      "providerId": "S047",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L076",
+          "consumer_id": "S042",
+          "provider_id": "S047",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS163",
+        "OBS199",
+        "OBS246",
+        "OBS324",
+        "OBS402",
+        "OBS567"
+      ],
+      "totalReportedCalls": 1437,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 679,
+        "Retry": 570,
+        "Timeout": 188
+      },
+      "latencyMs": {
+        "min": 167,
+        "max": 490,
+        "mean": 336.8333333333333,
+        "median": 357.5,
+        "p95": 490
+      },
+      "firstObservedAt": "2026-08-09 18:56:00",
+      "lastObservedAt": "2026-09-15 11:38:00",
+      "consumerId": "S042",
+      "providerId": "S050",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L077",
+          "consumer_id": "S042",
+          "provider_id": "S050",
+          "contract_type": "Data",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS075",
+        "OBS370",
+        "OBS528",
+        "OBS598"
+      ],
+      "totalReportedCalls": 761,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 0,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 535,
+        "Retry": 0,
+        "Timeout": 226
+      },
+      "latencyMs": {
+        "min": 211,
+        "max": 251,
+        "mean": 234.25,
+        "median": 237.5,
+        "p95": 251
+      },
+      "firstObservedAt": "2026-08-08 23:00:00",
+      "lastObservedAt": "2026-09-29 21:10:00",
+      "consumerId": "S043",
+      "providerId": "S044",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L081",
+          "consumer_id": "S043",
+          "provider_id": "S044",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS019",
+        "OBS037",
+        "OBS133",
+        "OBS151",
+        "OBS478",
+        "OBS531",
+        "OBS541",
+        "OBS550"
+      ],
+      "totalReportedCalls": 2030,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 497,
+        "Retry": 612,
+        "Timeout": 921
+      },
+      "latencyMs": {
+        "min": 25,
+        "max": 706,
+        "mean": 368.75,
+        "median": 309,
+        "p95": 706
+      },
+      "firstObservedAt": "2026-08-23 22:24:00",
+      "lastObservedAt": "2026-09-26 17:13:00",
+      "consumerId": "S043",
+      "providerId": "S047",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L080",
+          "consumer_id": "S043",
+          "provider_id": "S047",
+          "contract_type": "API",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS128",
+        "OBS213",
+        "OBS226",
+        "OBS234"
+      ],
+      "totalReportedCalls": 1064,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 156,
+        "Retry": 363,
+        "Timeout": 545
+      },
+      "latencyMs": {
+        "min": 24,
+        "max": 741,
+        "mean": 369.75,
+        "median": 357,
+        "p95": 741
+      },
+      "firstObservedAt": "2026-08-13 02:10:00",
+      "lastObservedAt": "2026-10-15 22:23:00",
+      "consumerId": "S047",
+      "providerId": "S012",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L084",
+          "consumer_id": "S047",
+          "provider_id": "S012",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 3,
+      "observationIds": [
+        "OBS001",
+        "OBS345",
+        "OBS597"
+      ],
+      "totalReportedCalls": 416,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 0,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 279,
+        "Retry": 0,
+        "Timeout": 137
+      },
+      "latencyMs": {
+        "min": 298,
+        "max": 605,
+        "mean": 485.3333333333333,
+        "median": 553,
+        "p95": 605
+      },
+      "firstObservedAt": "2026-09-16 02:46:00",
+      "lastObservedAt": "2026-10-21 23:36:00",
+      "consumerId": "S047",
+      "providerId": "S042",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L082",
+          "consumer_id": "S047",
+          "provider_id": "S042",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS155",
+        "OBS231",
+        "OBS265",
+        "OBS515",
+        "OBS544"
+      ],
+      "totalReportedCalls": 1510,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 925,
+        "Retry": 206,
+        "Timeout": 379
+      },
+      "latencyMs": {
+        "min": 131,
+        "max": 525,
+        "mean": 317.2,
+        "median": 362,
+        "p95": 525
+      },
+      "firstObservedAt": "2026-08-06 17:10:00",
+      "lastObservedAt": "2026-10-06 16:10:00",
+      "consumerId": "S047",
+      "providerId": "S044",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L083",
+          "consumer_id": "S047",
+          "provider_id": "S044",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS010",
+        "OBS068",
+        "OBS113",
+        "OBS120",
+        "OBS149",
+        "OBS178",
+        "OBS277",
+        "OBS389"
+      ],
+      "totalReportedCalls": 1889,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 2,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 743,
+        "Retry": 383,
+        "Timeout": 763
+      },
+      "latencyMs": {
+        "min": 5,
+        "max": 671,
+        "mean": 346.5,
+        "median": 356.5,
+        "p95": 671
+      },
+      "firstObservedAt": "2026-08-26 15:01:00",
+      "lastObservedAt": "2026-09-30 23:46:00",
+      "consumerId": "S048",
+      "providerId": "S044",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L086",
+          "consumer_id": "S048",
+          "provider_id": "S044",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 4,
+      "observationIds": [
+        "OBS016",
+        "OBS372",
+        "OBS406",
+        "OBS428"
+      ],
+      "totalReportedCalls": 392,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 280,
+        "Retry": 112,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 50,
+        "max": 771,
+        "mean": 354.25,
+        "median": 298,
+        "p95": 771
+      },
+      "firstObservedAt": "2026-09-05 10:18:00",
+      "lastObservedAt": "2026-09-30 09:14:00",
+      "consumerId": "S048",
+      "providerId": "S045",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L085",
+          "consumer_id": "S048",
+          "provider_id": "S045",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS148",
+        "OBS373",
+        "OBS399",
+        "OBS440",
+        "OBS450",
+        "OBS552"
+      ],
+      "totalReportedCalls": 801,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 245,
+        "Retry": 435,
+        "Timeout": 121
+      },
+      "latencyMs": {
+        "min": 82,
+        "max": 771,
+        "mean": 391.3333333333333,
+        "median": 360,
+        "p95": 771
+      },
+      "firstObservedAt": "2026-08-16 17:49:00",
+      "lastObservedAt": "2026-10-11 06:38:00",
+      "consumerId": "S049",
+      "providerId": "S027",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L090",
+          "consumer_id": "S049",
+          "provider_id": "S027",
+          "contract_type": "API",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS057",
+        "OBS291",
+        "OBS300",
+        "OBS304",
+        "OBS436",
+        "OBS534"
+      ],
+      "totalReportedCalls": 1540,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 4,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 499,
+        "Retry": 741,
+        "Timeout": 300
+      },
+      "latencyMs": {
+        "min": 94,
+        "max": 790,
+        "mean": 463.6666666666667,
+        "median": 511.5,
+        "p95": 790
+      },
+      "firstObservedAt": "2026-08-15 20:20:00",
+      "lastObservedAt": "2026-10-23 00:27:00",
+      "consumerId": "S049",
+      "providerId": "S044",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L088",
+          "consumer_id": "S049",
+          "provider_id": "S044",
+          "contract_type": "API",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS023",
+        "OBS083",
+        "OBS305",
+        "OBS333",
+        "OBS336",
+        "OBS354",
+        "OBS387",
+        "OBS407"
+      ],
+      "totalReportedCalls": 1830,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 4,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 137,
+        "Retry": 1080,
+        "Timeout": 613
+      },
+      "latencyMs": {
+        "min": 73,
+        "max": 771,
+        "mean": 382.75,
+        "median": 372,
+        "p95": 771
+      },
+      "firstObservedAt": "2026-08-08 06:44:00",
+      "lastObservedAt": "2026-10-28 14:31:00",
+      "consumerId": "S049",
+      "providerId": "S045",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L089",
+          "consumer_id": "S049",
+          "provider_id": "S045",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS011",
+        "OBS207",
+        "OBS307",
+        "OBS384",
+        "OBS542"
+      ],
+      "totalReportedCalls": 704,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 3,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 499,
+        "Timeout": 205
+      },
+      "latencyMs": {
+        "min": 92,
+        "max": 540,
+        "mean": 329.6,
+        "median": 301,
+        "p95": 540
+      },
+      "firstObservedAt": "2026-08-08 16:57:00",
+      "lastObservedAt": "2026-10-29 17:44:00",
+      "consumerId": "S049",
+      "providerId": "S047",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L087",
+          "consumer_id": "S049",
+          "provider_id": "S047",
+          "contract_type": "Event",
+          "strength": "Soft",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 11,
+      "observationIds": [
+        "OBS034",
+        "OBS076",
+        "OBS130",
+        "OBS306",
+        "OBS309",
+        "OBS327",
+        "OBS338",
+        "OBS424",
+        "OBS435",
+        "OBS470",
+        "OBS577"
+      ],
+      "totalReportedCalls": 3138,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 7
+      },
+      "reportedCallsByStatus": {
+        "OK": 839,
+        "Retry": 461,
+        "Timeout": 1838
+      },
+      "latencyMs": {
+        "min": 33,
+        "max": 770,
+        "mean": 378.3636363636364,
+        "median": 193,
+        "p95": 770
+      },
+      "firstObservedAt": "2026-08-09 23:43:00",
+      "lastObservedAt": "2026-10-20 05:23:00",
+      "consumerId": "S051",
+      "providerId": "S017",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L093",
+          "consumer_id": "S051",
+          "provider_id": "S017",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS169",
+        "OBS181",
+        "OBS187",
+        "OBS255",
+        "OBS381",
+        "OBS588",
+        "OBS592"
+      ],
+      "totalReportedCalls": 1832,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 2,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 757,
+        "Retry": 969,
+        "Timeout": 106
+      },
+      "latencyMs": {
+        "min": 87,
+        "max": 782,
+        "mean": 468.2857142857143,
+        "median": 479,
+        "p95": 782
+      },
+      "firstObservedAt": "2026-08-19 15:13:00",
+      "lastObservedAt": "2026-10-13 04:55:00",
+      "consumerId": "S051",
+      "providerId": "S055",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L091",
+          "consumer_id": "S051",
+          "provider_id": "S055",
+          "contract_type": "Auth",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS017",
+        "OBS072",
+        "OBS112",
+        "OBS243",
+        "OBS437"
+      ],
+      "totalReportedCalls": 1300,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 626,
+        "Retry": 451,
+        "Timeout": 223
+      },
+      "latencyMs": {
+        "min": 337,
+        "max": 535,
+        "mean": 463.6,
+        "median": 457,
+        "p95": 535
+      },
+      "firstObservedAt": "2026-08-04 00:15:00",
+      "lastObservedAt": "2026-10-04 23:25:00",
+      "consumerId": "S051",
+      "providerId": "S060",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L092",
+          "consumer_id": "S051",
+          "provider_id": "S060",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS015",
+        "OBS138",
+        "OBS156",
+        "OBS184",
+        "OBS224",
+        "OBS416"
+      ],
+      "totalReportedCalls": 885,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 5,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 784,
+        "Timeout": 101
+      },
+      "latencyMs": {
+        "min": 180,
+        "max": 773,
+        "mean": 404.3333333333333,
+        "median": 277,
+        "p95": 773
+      },
+      "firstObservedAt": "2026-08-17 14:19:00",
+      "lastObservedAt": "2026-10-29 11:14:00",
+      "consumerId": "S052",
+      "providerId": "S017",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L097",
+          "consumer_id": "S052",
+          "provider_id": "S017",
+          "contract_type": "API",
+          "strength": "Unknown",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS204",
+        "OBS520"
+      ],
+      "totalReportedCalls": 496,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 1,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 265,
+        "Retry": 231,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 533,
+        "max": 666,
+        "mean": 599.5,
+        "median": 599.5,
+        "p95": 666
+      },
+      "firstObservedAt": "2026-08-23 17:45:00",
+      "lastObservedAt": "2026-09-07 18:10:00",
+      "consumerId": "S052",
+      "providerId": "S054",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L095",
+          "consumer_id": "S052",
+          "provider_id": "S054",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS014",
+        "OBS122",
+        "OBS134",
+        "OBS239",
+        "OBS321"
+      ],
+      "totalReportedCalls": 1499,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 2,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 659,
+        "Retry": 511,
+        "Timeout": 329
+      },
+      "latencyMs": {
+        "min": 3,
+        "max": 691,
+        "mean": 451.8,
+        "median": 503,
+        "p95": 691
+      },
+      "firstObservedAt": "2026-08-23 10:44:00",
+      "lastObservedAt": "2026-10-04 11:20:00",
+      "consumerId": "S052",
+      "providerId": "S055",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L096",
+          "consumer_id": "S052",
+          "provider_id": "S055",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 2,
+      "observationIds": [
+        "OBS482",
+        "OBS487"
+      ],
+      "totalReportedCalls": 559,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 258,
+        "Timeout": 301
+      },
+      "latencyMs": {
+        "min": 343,
+        "max": 402,
+        "mean": 372.5,
+        "median": 372.5,
+        "p95": 402
+      },
+      "firstObservedAt": "2026-09-07 02:22:00",
+      "lastObservedAt": "2026-10-01 10:04:00",
+      "consumerId": "S052",
+      "providerId": "S060",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L094",
+          "consumer_id": "S052",
+          "provider_id": "S060",
+          "contract_type": "Auth",
+          "strength": "Unknown",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS009",
+        "OBS040",
+        "OBS082",
+        "OBS320",
+        "OBS443",
+        "OBS474",
+        "OBS498",
+        "OBS561",
+        "OBS562"
+      ],
+      "totalReportedCalls": 2528,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 5
+      },
+      "reportedCallsByStatus": {
+        "OK": 1249,
+        "Retry": 231,
+        "Timeout": 1048
+      },
+      "latencyMs": {
+        "min": 205,
+        "max": 770,
+        "mean": 577.6666666666666,
+        "median": 674,
+        "p95": 770
+      },
+      "firstObservedAt": "2026-08-22 21:47:00",
+      "lastObservedAt": "2026-10-29 06:03:00",
+      "consumerId": "S053",
+      "providerId": "S054",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L098",
+          "consumer_id": "S053",
+          "provider_id": "S054",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 0,
+      "observationIds": [],
+      "totalReportedCalls": 0,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 0,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "p95": null
+      },
+      "firstObservedAt": null,
+      "lastObservedAt": null,
+      "consumerId": "S053",
+      "providerId": "S056",
+      "status": "DECLARED_NOT_OBSERVED_IN_SAMPLE",
+      "declaredEdges": [
+        {
+          "edge_id": "L099",
+          "consumer_id": "S053",
+          "provider_id": "S056",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS030",
+        "OBS202",
+        "OBS221",
+        "OBS348",
+        "OBS529",
+        "OBS543"
+      ],
+      "totalReportedCalls": 2020,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 3,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 671,
+        "Retry": 1268,
+        "Timeout": 81
+      },
+      "latencyMs": {
+        "min": 182,
+        "max": 789,
+        "mean": 453.1666666666667,
+        "median": 504,
+        "p95": 789
+      },
+      "firstObservedAt": "2026-08-11 15:27:00",
+      "lastObservedAt": "2026-10-16 22:22:00",
+      "consumerId": "S057",
+      "providerId": "S002",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L102",
+          "consumer_id": "S057",
+          "provider_id": "S002",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 6,
+      "observationIds": [
+        "OBS191",
+        "OBS244",
+        "OBS326",
+        "OBS362",
+        "OBS431",
+        "OBS583"
+      ],
+      "totalReportedCalls": 1168,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 3
+      },
+      "reportedCallsByStatus": {
+        "OK": 376,
+        "Retry": 364,
+        "Timeout": 428
+      },
+      "latencyMs": {
+        "min": 67,
+        "max": 775,
+        "mean": 426.5,
+        "median": 422.5,
+        "p95": 775
+      },
+      "firstObservedAt": "2026-08-03 16:59:00",
+      "lastObservedAt": "2026-10-23 13:01:00",
+      "consumerId": "S057",
+      "providerId": "S052",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L101",
+          "consumer_id": "S057",
+          "provider_id": "S052",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 8,
+      "observationIds": [
+        "OBS013",
+        "OBS061",
+        "OBS203",
+        "OBS413",
+        "OBS463",
+        "OBS524",
+        "OBS540",
+        "OBS571"
+      ],
+      "totalReportedCalls": 1577,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 5,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 297,
+        "Retry": 968,
+        "Timeout": 312
+      },
+      "latencyMs": {
+        "min": 34,
+        "max": 758,
+        "mean": 382.875,
+        "median": 343,
+        "p95": 758
+      },
+      "firstObservedAt": "2026-08-04 03:54:00",
+      "lastObservedAt": "2026-10-22 17:16:00",
+      "consumerId": "S057",
+      "providerId": "S056",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L100",
+          "consumer_id": "S057",
+          "provider_id": "S056",
+          "contract_type": "Data",
+          "strength": "Hard",
+          "evidence": "Inferred"
+        }
+      ]
+    },
+    {
+      "observationCount": 1,
+      "observationIds": [
+        "OBS175"
+      ],
+      "totalReportedCalls": 115,
+      "statusObservationCounts": {
+        "OK": 0,
+        "Retry": 1,
+        "Timeout": 0
+      },
+      "reportedCallsByStatus": {
+        "OK": 0,
+        "Retry": 115,
+        "Timeout": 0
+      },
+      "latencyMs": {
+        "min": 498,
+        "max": 498,
+        "mean": 498,
+        "median": 498,
+        "p95": 498
+      },
+      "firstObservedAt": "2026-09-24 19:32:00",
+      "lastObservedAt": "2026-09-24 19:32:00",
+      "consumerId": "S058",
+      "providerId": "S052",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L104",
+          "consumer_id": "S058",
+          "provider_id": "S052",
+          "contract_type": "Data",
+          "strength": "Soft",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 9,
+      "observationIds": [
+        "OBS098",
+        "OBS131",
+        "OBS182",
+        "OBS185",
+        "OBS220",
+        "OBS397",
+        "OBS409",
+        "OBS467",
+        "OBS504"
+      ],
+      "totalReportedCalls": 2000,
+      "statusObservationCounts": {
+        "OK": 5,
+        "Retry": 0,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 1066,
+        "Retry": 0,
+        "Timeout": 934
+      },
+      "latencyMs": {
+        "min": 27,
+        "max": 800,
+        "mean": 365.44444444444446,
+        "median": 277,
+        "p95": 800
+      },
+      "firstObservedAt": "2026-08-17 23:46:00",
+      "lastObservedAt": "2026-10-25 06:21:00",
+      "consumerId": "S058",
+      "providerId": "S054",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L103",
+          "consumer_id": "S058",
+          "provider_id": "S054",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS043",
+        "OBS101",
+        "OBS210",
+        "OBS390",
+        "OBS417"
+      ],
+      "totalReportedCalls": 824,
+      "statusObservationCounts": {
+        "OK": 2,
+        "Retry": 1,
+        "Timeout": 2
+      },
+      "reportedCallsByStatus": {
+        "OK": 219,
+        "Retry": 287,
+        "Timeout": 318
+      },
+      "latencyMs": {
+        "min": 11,
+        "max": 530,
+        "mean": 404.4,
+        "median": 516,
+        "p95": 530
+      },
+      "firstObservedAt": "2026-08-28 17:00:00",
+      "lastObservedAt": "2026-10-19 16:12:00",
+      "consumerId": "S059",
+      "providerId": "S030",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L107",
+          "consumer_id": "S059",
+          "provider_id": "S030",
+          "contract_type": "API",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    },
+    {
+      "observationCount": 7,
+      "observationIds": [
+        "OBS046",
+        "OBS053",
+        "OBS058",
+        "OBS152",
+        "OBS278",
+        "OBS364",
+        "OBS446"
+      ],
+      "totalReportedCalls": 2147,
+      "statusObservationCounts": {
+        "OK": 1,
+        "Retry": 2,
+        "Timeout": 4
+      },
+      "reportedCallsByStatus": {
+        "OK": 257,
+        "Retry": 708,
+        "Timeout": 1182
+      },
+      "latencyMs": {
+        "min": 13,
+        "max": 576,
+        "mean": 249.57142857142858,
+        "median": 219,
+        "p95": 576
+      },
+      "firstObservedAt": "2026-08-14 23:24:00",
+      "lastObservedAt": "2026-10-25 13:32:00",
+      "consumerId": "S059",
+      "providerId": "S052",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L106",
+          "consumer_id": "S059",
+          "provider_id": "S052",
+          "contract_type": "Event",
+          "strength": "Hard",
+          "evidence": "Confirmed"
+        }
+      ]
+    },
+    {
+      "observationCount": 5,
+      "observationIds": [
+        "OBS102",
+        "OBS212",
+        "OBS214",
+        "OBS287",
+        "OBS579"
+      ],
+      "totalReportedCalls": 1267,
+      "statusObservationCounts": {
+        "OK": 3,
+        "Retry": 1,
+        "Timeout": 1
+      },
+      "reportedCallsByStatus": {
+        "OK": 864,
+        "Retry": 220,
+        "Timeout": 183
+      },
+      "latencyMs": {
+        "min": 328,
+        "max": 637,
+        "mean": 438.2,
+        "median": 394,
+        "p95": 637
+      },
+      "firstObservedAt": "2026-09-03 00:26:00",
+      "lastObservedAt": "2026-10-13 12:20:00",
+      "consumerId": "S059",
+      "providerId": "S055",
+      "status": "DECLARED_AND_OBSERVED",
+      "declaredEdges": [
+        {
+          "edge_id": "L105",
+          "consumer_id": "S059",
+          "provider_id": "S055",
+          "contract_type": "Auth",
+          "strength": "Hard",
+          "evidence": "Observed"
+        }
+      ]
+    }
+  ],
+  "disclaimers": {
+    "telemetryProvesDependency": false,
+    "absenceOfObservationProvesAbsence": false,
+    "observedUndeclaredCreatesOfficialEdge": false,
+    "absenceOfObservedOnlyProvesCompleteness": false,
+    "realOutagePrediction": false
+  }
+}

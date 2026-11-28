@@ -1,0 +1,13 @@
+{
+  "node": "v24.21.0",
+  "workbook": "PS04_Before_It_Breaks.xlsx",
+  "loadMs": 49.158,
+  "reconcileMs": 1.73,
+  "totalMs": 50.916,
+  "heapUsedBeforeBytes": 14233504,
+  "heapUsedAfterLoadBytes": 17501120,
+  "heapUsedAfterReconcileBytes": 18722008,
+  "rssAfterBytes": 91471872,
+  "observationsAccounted": 600,
+  "declaredEdgesAccounted": 107
+}

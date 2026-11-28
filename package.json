@@ -1,8 +1,8 @@
 {
   "name": "aegis-ps04",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "AEGIS CORE 0.2 - deterministic change-impact engine and workbook ingestion for PS-04 (Before It Breaks)",
+  "description": "AEGIS INTELLIGENCE 0.3A - deterministic change-impact, workbook ingestion, and telemetry reconciliation for PS-04 (Before It Breaks)",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,7 +23,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "practice": "node scripts/run-practice.mjs"
+    "practice": "node scripts/run-practice.mjs",
+    "reconcile:telemetry": "node scripts/run-telemetry-reconciliation.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

@@ -2,8 +2,8 @@
 
 All data below was produced locally in this repository. Unit and differential
 tests use synthetic fixtures. The participant workbook was read only by the
-practice command described below; `JURY_ONLY_Validation.xlsx` was not read or
-used.
+practice and telemetry-reconciliation commands described below;
+`JURY_ONLY_Validation.xlsx` was not read or used.
 
 ## Environment
 
@@ -24,18 +24,20 @@ used.
 | --- | --- |
 | `npm run typecheck` | exit 0, no diagnostics |
 | `npm run build` | exit 0, `dist/` produced |
-| `npm test` | exit 0, 14 files, 116 tests passed |
-| `npm run test:coverage` | exit 0, 116 passed |
+| `npm test` | exit 0, 15 files, 132 tests passed |
+| `npm run test:coverage` | exit 0, 132 passed |
+| `npm run reconcile:telemetry -- <workbook>` | exit 0, 600 observations accounted for |
 
 Coverage from V8:
 
 | Scope | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- | --- |
-| All files | 95.93% | 80.35% | 98.7% | 99.15% |
+| All files | 95.00% | 79.59% | 99.24% | 97.09% |
 | src/domain | 100% | 100% | 100% | 100% |
 | src/engine | 97.05% | 91.66% | 100% | 96.55% |
 | src/graph | 95.45% | 85% | 100% | 100% |
 | src/practice | 95.34% | 80.43% | 95.83% | 100% |
+| src/intelligence/telemetry | 93.24% | 77.57% | 100% | 93.43% |
 | src/validation | 97.84% | 84.21% | 100% | 100% |
 | src/workbook | 93.2% | 73.77% | 100% | 98.73% |
 
@@ -60,6 +62,7 @@ executable statements. That is a measurement artifact, not dead code.
 | `differential.test.ts` | 1 | 80 randomized graphs vs exhaustive path enumeration |
 | `workbook.test.ts` | 9 | sheet/header/cell/type/count/endpoint adapter failures |
 | `practice-report.test.ts` | 4 | totals, cycles, leaves, empty report, determinism |
+| `telemetry-reconciliation.test.ts` | 16 | direction, parallel edges, aggregation, percentiles, evidence, determinism, isolation, Markdown, report invariants |
 
 ## Adversarial checks
 
@@ -78,10 +81,22 @@ executable statements. That is a measurement artifact, not dead code.
 - Invalid enums, duplicate IDs, bad endpoints, missing rules, invalid
   timestamps, negative telemetry, and malformed records all fail loudly.
 - Telemetry observations never create edges and never change risk.
+- Reconciliation keeps exact directed pairs separate, including reversed pairs;
+  parallel declared edges remain preserved; observed-only pairs are candidates
+  with no official edge.
+- Telemetry aggregates are checked for exact observation counts, calls, status
+  distribution, latency min/max/mean/median/nearest-rank p95, and timestamp
+  boundaries.
+- Reconciliation does not mutate the Dataset, and official results before and
+  after adding telemetry are deep-equal.
 - The workbook adapter rejects wrong/missing sheets, headers, columns, merged
   cells, formulas, dates, booleans, unsupported cells, blank required cells,
   blank rows, and participant row-count mismatches.
 - The participant workbook itself passes the adapter, and all 36 changes run.
+- The same workbook yields 107 declared pairs, 105 observed pairs, 105
+  declared-and-observed, 2 declared-not-observed-in-sample, and 0
+  observed-not-declared; all 600 observations are accounted for.
+- Reconciliation JSON is byte-identical across repeated runs.
 
 ## Differential check
 
@@ -111,6 +126,9 @@ production BFS. The test also asserts that the sample is non-vacuous (more than
 - `read-workbook.ts` line 194 is the success return after the participant count
   loop; unit fixtures hit the mismatch path, while the real workbook exercises
   success outside the coverage run.
+- The telemetry module gaps are invariant guards, empty/branch fallbacks, and
+  Markdown empty-section paths; deterministic core paths are exercised by the
+  synthetic tests and the real workbook run.
 
 These are implementation guards and error paths, not untested business rules.
 
@@ -121,8 +139,15 @@ These are implementation guards and error paths, not untested business rules.
   validation data.
 - The cycle fixtures reuse the mandated IDs but their attributes are synthetic;
   they prove termination, not workbook content.
-- Runtime is a single local observation (about 40 ms load, 0.8 ms analysis, and
-  17.7 MB heap after analysis). It is not a load or stress benchmark.
+- Runtime is a few local observations (about 42-49 ms load, 1.7-2.1 ms
+  reconciliation, and 18.6-18.8 MB heap after reconciliation). It is not a load
+  or stress benchmark.
+- Telemetry reconciliation is sample-bounded: absence from the supplied
+  telemetry does not prove that a declared dependency is unused or dead, and an
+  observed-only pair is not a confirmed dependency.
+- The actual workbook contains 105 observed pairs but no observed-only pairs;
+  the observed-only branch is covered by synthetic tests, not the participant
+  dataset.
 - The adapter pins the published sheet names, headers, and row counts; a
   different participant pack requires a deliberate adapter change.
 - Timestamps accept exactly `YYYY-MM-DD HH:mm:ss` in IST with a real calendar
