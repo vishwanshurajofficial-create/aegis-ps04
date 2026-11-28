@@ -1,14 +1,17 @@
-# AEGIS INTELLIGENCE 0.3C
+# AEGIS 1.0 — Enterprise Engineering Intelligence Workspace
 
 Deterministic, cycle-safe change-impact engine for the PS-04 rules R1-R6, with
 strict participant-workbook ingestion, evidence-based telemetry reconciliation,
-isolated compound counterfactuals, reproducible Change Proof artifacts, and
-deterministic synthetic graph stress tests. Given a validated dependency dataset
-and a change ID, it reports which consumers are affected, at what official risk,
-and through which dependency path. Every scenario is evaluated by the official
-engine over a cloned overlay; the source dataset is never mutated.
+isolated compound counterfactuals, reproducible Change Proof artifacts,
+deterministic synthetic graph stress tests, and a complete local-first React
+workspace (Command Center, Architecture Explorer, Change Simulator, Intelligence
+Explorer, Uncertainty Frontier, Scenario Laboratory, Change Proof Studio and the
+Benchmark Console). Given a validated dependency dataset and a change ID, it
+reports which consumers are affected, at what official risk, and through which
+dependency path. Every scenario is evaluated by the official engine over a
+cloned overlay; the source dataset is never mutated.
 
-Local-first. No network calls, no dashboard, no LLM, no probability model.
+Local-first. No network calls, no LLM, no probability model.
 
 ## Requirements
 
@@ -19,10 +22,17 @@ Local-first. No network calls, no dashboard, no LLM, no probability model.
 
 ```bash
 npm install
-npm run typecheck     # strict TypeScript, no emit
+npm run typecheck     # strict TypeScript (backend + web), no emit
 npm run build         # dist/ with declarations
-npm test              # full Vitest suite
+npm run build:web     # web/dist static frontend
+npm test              # full Vitest suite (backend + frontend)
 npm run test:coverage # suite + V8 coverage report
+
+# Local application (binds to 127.0.0.1 only)
+npm run build && npm run build:web
+npm run app -- --workbook /path/to/PS04_Before_It_Breaks.xlsx
+# open http://127.0.0.1:5173
+
 npm run build && npm run practice -- /path/to/PS04_Before_It_Breaks.xlsx
 npm run build && npm run reconcile:telemetry -- /path/to/PS04_Before_It_Breaks.xlsx
 npm run uncertainty:frontier -- /path/to/PS04_Before_It_Breaks.xlsx --change CH009

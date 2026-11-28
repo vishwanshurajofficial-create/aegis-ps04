@@ -24,6 +24,7 @@ Operating notes for future contributors and coding agents.
 ```bash
 npm run typecheck
 npm run build
+npm run build:web
 npm test
 npm run test:coverage
 npm run reconcile:telemetry -- /path/to/PS04_Before_It_Breaks.xlsx
@@ -50,6 +51,11 @@ All quality commands must exit 0. Report actual counts; do not infer them.
   test plus a docs/rules.md update.
 - If you take a deliberate shortcut, comment it as:
   `shortcut: <limit>, <when to upgrade>`.
+- The web frontend never recalculates risk, paths or reconciliation; it only
+  renders results from the local API backed by the existing engines.
+- Frontend tests run in jsdom under the same Vitest invocation (`web/src/**`).
+- The local app binds to 127.0.0.1 only; workbook imports use random temp files
+  and always clean up.
 
 ## Change map
 
@@ -65,6 +71,8 @@ All quality commands must exit 0. Report actual counts; do not infer them.
 - Compound ordering/validation: `src/intelligence/uncertainty/scenario-validation.ts`, `scenario-overlay.ts`, then `docs/compound-scenarios.md`; preserve atomic application and contract-null versus exclusion.
 - Change Proof: `src/intelligence/proof/`, then `docs/change-proof.md`; preserve original-record evidence, deterministic recommendations, and fingerprint reproducibility.
 - Stress graphs: `src/intelligence/stress/generator.ts`, `scripts/benchmark-graph.mjs`, then `docs/stress-testing.md`; preserve seeding, validation, and safeguards.
+- Application API/server: `src/app/`, `scripts/run-app.mjs`, then `docs/product-architecture.md` and `docs/security-model.md`; preserve loopback-only binding, Zod validation, and engine authority.
+- Frontend workspace: `web/src/`, then `docs/user-guide.md`; preserve real engine wiring (no duplicated calculations, no fabricated data) and accessible, labelled status indicators.
 
 ## Tests are specification
 
