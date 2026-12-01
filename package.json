@@ -32,7 +32,7 @@
     "change-proof": "node scripts/run-change-proof.mjs",
     "benchmark:graph": "node scripts/benchmark-graph.mjs"
   },
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "dependencies": {
     "@e965/xlsx": "^0.20.3",
     "cytoscape": "^3.35.0",

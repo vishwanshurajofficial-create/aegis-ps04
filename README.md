@@ -387,4 +387,20 @@ delivery run and can be independently checked by running `npm test` and
 
 ## License
 
-No project-wide open-source license is provided. Third-party materials retain their respective licenses.
+Copyright 2026 Vishwanshu Raj.
+
+The original AEGIS project source code, to the extent owned or controlled by
+the copyright holder, is licensed under the Apache License, Version 2.0.
+
+You may obtain a copy of the License at:
+
+https://www.apache.org/licenses/LICENSE-2.0
+
+See the [LICENSE](LICENSE) file for the full license text.
+
+Third-party materials, including the Frontend Design skill under
+`.agents/skills/frontend-design/`, retain their respective licenses and notices.
+
+The INNOVEDAM 2026 PS-04 participant dataset and other organizer-provided
+materials are not relicensed by this project and remain subject to their
+applicable terms.
